@@ -1,8 +1,6 @@
 "use client";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
-import { ThemeProvider } from "@/context/ThemeContext";
-import { DataProvider } from "@/context/DataContext";
 import { GeolocationProvider } from "@/context/GeoLocationContext";
 
 export default function RootLayout({
@@ -22,11 +20,7 @@ export default function RootLayout({
       </head>
       <body className={`antialiased min-h-[100vh] .noScrollBar bg-white`}>
         <SessionProvider>
-          <ThemeProvider>
-            <DataProvider>
-              <GeolocationProvider>{children} </GeolocationProvider>
-            </DataProvider>
-          </ThemeProvider>
+          <GeolocationProvider>{children}</GeolocationProvider>
         </SessionProvider>
       </body>
     </html>

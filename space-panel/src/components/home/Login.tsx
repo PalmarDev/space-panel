@@ -37,7 +37,7 @@ export default function Login() {
     });
 
     if (result?.error) {
-      // setLoadingLogin(false);
+      setLoadingLogin(false);
       setError(result.error || "Invalid login credentials");
     } else if (result?.ok) {
       setLoadingLogin(false);

@@ -41,7 +41,7 @@ export default function Login() {
       setError(result.error || "Invalid login credentials");
     } else if (result?.ok) {
       setLoadingLogin(false);
-      router.push("/panel-client");
+      router.push("/panel-worker");
     }
   };
 

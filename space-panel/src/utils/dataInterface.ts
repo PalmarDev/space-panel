@@ -29,6 +29,23 @@ export interface Customer {
   birthdate: string;
 }
 
+export interface User {
+  _id: string;
+  name: string;
+  lastname: string;
+  email: string;
+  password: string;
+  phone: {
+    areaCode: string;
+    number: string;
+  };
+  skype: string;
+  address: string;
+  birthdate: string;
+  role: string;
+  picture: string;
+}
+
 export interface Extra {
   _id: string;
   name: string;
@@ -83,7 +100,7 @@ export interface CreatePurchase {
     {
       nameArea: string;
       isActive: boolean;
-    },
+    }
   ];
   extras: SelectedExtra[];
   total: number;
@@ -103,7 +120,7 @@ export interface Purchase {
     {
       nameArea: string;
       isActive: boolean;
-    },
+    }
   ];
   extras: SelectedExtra[];
   total: number;
@@ -124,7 +141,7 @@ export interface DetailedPurchase {
     {
       nameArea: string;
       isActive: boolean;
-    },
+    }
   ];
   extras: Extra[];
   total: number;

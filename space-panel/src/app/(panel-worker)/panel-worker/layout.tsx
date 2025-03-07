@@ -1,26 +1,28 @@
 "use client";
 
 import React from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { GeolocationProvider } from "@/context/GeoLocationContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { DataProvider } from "@/context/DataContext";
+import { SessionProvider } from "next-auth/react";
 
 interface PanelWorkerLayoutProps {
   children: React.ReactNode;
 }
-export default function PanelWorkerLayout({ children }: PanelWorkerLayoutProps) {
-  const { data: session } = useSession();
-  const router = useRouter();
-
-  if (!session) {
-    router.push("/");
-    return null;
-  }
-
+export default function PanelWorkerLayout({
+  children,
+}: PanelWorkerLayoutProps) {
   return (
-    <ThemeProvider>
-      <DataProvider>{children}</DataProvider>
-    </ThemeProvider>
+    <SessionProvider>
+      <DataProvider>
+        <ThemeProvider>
+          <GeolocationProvider>
+            <section className="flex w-full bg-blue300 h-screen">
+              {children}
+            </section>
+          </GeolocationProvider>
+        </ThemeProvider>
+      </DataProvider>
+    </SessionProvider>
   );
 }

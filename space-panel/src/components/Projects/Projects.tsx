@@ -1,17 +1,6 @@
 "use client";
 
-/*import { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";*/
-
-// import Section from "./Section";
-
-import { ProjectInformation } from "@/utils/dataInterface";
-
-interface ProjectsWorkerProps {
-  projects: ProjectInformation[];
-}
-
-const ProjectsWorker: React.FC<ProjectsWorkerProps> = () => {
+const ProjectsWorker: React.FC = () => {
   const handleProjectDevelopment = () => {
     window.open("/project-development?1234", "_blank");
   };

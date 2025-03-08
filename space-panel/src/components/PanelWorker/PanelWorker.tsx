@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-import axios from "axios";
+import { apiService } from "@/services/apiServices";
+import { useSession } from "next-auth/react";
+import { useGeolocation } from "@/context/GeolocationContext";
 
 import NavbarWorker from "@/components/NavbarWorker";
 
@@ -10,15 +12,25 @@ import AsideWorker from "@/components/AsideWorker";
 
 import ChatModal from "@/components/ChatModal";
 
-import { Customer } from "@/utils/dataInterface";
+import { User } from "@/utils/dataInterface";
 
 import Section from "./Section";
 
 const PanelWorker: React.FC = () => {
+  const { data: session } = useSession();
+
+  console.log("session data}:", session);
+  const userId2 = session?.user?.id;
+  console.log("PanelWorker: User ID2:", userId2);
+  const userId = "67cb3bbe39aa155105ab1040";
+
+  const { geolocation, fetchGeolocation } = useGeolocation();
+
   const [isAsideOpen, setIsAsideOpen] = useState<boolean>(true);
   const [asideSelectedOption, setAsideSelectedOption] =
     useState<string>("projects");
   const [loading, setLoading] = useState<boolean>(true);
+
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       setLoading(false);
@@ -27,25 +39,31 @@ const PanelWorker: React.FC = () => {
     return () => clearTimeout(timeoutId); // Limpia el timeout si el componente se desmonta
   }, []);
 
-  const [customer, setCustomer] = useState<Customer | null>(null); // Cliente inicializado como `null`
-
-  const getCustomer = async () => {
-    try {
-      const res = await axios.get<Customer>(
-        "http://localhost:4000/space/customers/6789c1afce8c2f0ad7736d00"
-      );
-      setCustomer(res.data);
-    } catch (err: unknown) {
-      if (axios.isAxiosError(err) && err.response) {
-      } else {
-      }
-    } finally {
-    }
-  };
+  const [user, setUser] = useState<User | null>(null); // usuario inicializado como `null`
 
   useEffect(() => {
-    getCustomer();
-  }, []);
+    if (userId) {
+      const fetchCustomer = async () => {
+        try {
+          const response = await apiService.getUser(userId);
+          setUser(response);
+        } catch (err: unknown) {}
+      };
+      fetchCustomer();
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    console.log("PanelWorker: User data:", user);
+  }, [user]);
+
+  const [userName, setUserName] = useState<string>("");
+
+  useEffect(() => {
+    if (user) {
+      setUserName(user.name + " " + user.lastname);
+    }
+  }, [user]);
 
   const toggleAside = () => {
     setIsAsideOpen((prev) => !prev);
@@ -94,7 +112,12 @@ const PanelWorker: React.FC = () => {
     </div>
   ) : (
     <main className="flex flex-col h-full w-full relative bgrose-400 gap-2">
-      <NavbarWorker />
+      <NavbarWorker
+        userEmail={user?.email}
+        userName={userName}
+        role={user?.role}
+        geolocation={geolocation}
+      />
       <AsideWorker
         toggleAside={toggleAside}
         isAsideOpen={isAsideOpen}
@@ -105,6 +128,7 @@ const PanelWorker: React.FC = () => {
         <Section
           closeSiteContainer={closeSiteContainer}
           asideSelectedOption={asideSelectedOption}
+          user={user}
         />
       </div>
       <div className="flex p2 bgred-200 absolute bottom-[10px] items-end right-[10px] z-[3000]">

@@ -39,9 +39,9 @@ export interface User {
     areaCode: string;
     number: string;
   };
-  skype: string;
-  address: string;
-  birthdate: string;
+  skype?: string;
+  address?: string;
+  birthdate?: string;
   role: string;
   picture: string;
 }

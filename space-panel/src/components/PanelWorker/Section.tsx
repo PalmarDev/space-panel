@@ -7,14 +7,18 @@ import { History } from "@/components/History/History";
 import MyProfile from "@/components/MyProfile/MyProfile";
 import WorkCalendar from "@/components/Work-Calendar/WorkCalendar";
 
+import { User } from "@/utils/dataInterface";
+
 interface SectionProps {
   closeSiteContainer: () => void;
   asideSelectedOption: string;
+  user: User | null;
 }
 
 const Section: React.FC<SectionProps> = ({
   closeSiteContainer,
   asideSelectedOption,
+  user,
 }) => {
   return (
     <section
@@ -45,11 +49,12 @@ const Section: React.FC<SectionProps> = ({
                   id="site"
                   className={`h-full w-full bggreen-300 overflow-y-scroll noScrollBar rounded-b-3xl`}
                 >
-                  {/* {asideSelectedOption === "myprofile" && customer && (
-                    <MyProfile customer={customer} />
-                  )} */}
-                  {/* {asideSelectedOption === "projects" && <ProjectsClient projects={projects} customer={customer} />} */}
-                  {/* {asideSelectedOption === "purchases" && <Purchases purchases={purchases} purchasesWithProject={purchasesWithProject} projects={projects} setProjects={setProjects} />} */}
+                  {asideSelectedOption === "myprofile" && user && (
+                    <MyProfile user={user} />
+                  )}
+                  {asideSelectedOption === "projects" && <ProjectsWorker />}
+                  {asideSelectedOption === "history" && <History />}
+                  {asideSelectedOption === "workcalendar" && <WorkCalendar />}
                 </div>
               </div>
             </div>

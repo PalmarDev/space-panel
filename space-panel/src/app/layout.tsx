@@ -1,7 +1,7 @@
 "use client";
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
-import { GeolocationProvider } from "@/context/GeoLocationContext";
+import { GeolocationProvider } from "@/context/GeolocationContext";
 
 export default function RootLayout({
   children,

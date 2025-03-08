@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { useGeolocation } from "@/context/GeoLocationContext";
+import { useGeolocation } from "@/context/GeolocationContext";
 
 import Section from "./Section";
 
@@ -46,7 +46,7 @@ export default function Login() {
   };
 
   return (
-    <section id='login' className='bgred-300 p2'>
+    <section id="login" className="bgred-300 p2">
       <Section
         handleLogin={handleLogin}
         email={email}

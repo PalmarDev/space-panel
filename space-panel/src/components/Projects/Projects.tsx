@@ -1,5 +1,7 @@
 "use client";
 
+import React from "react";
+
 const ProjectsWorker: React.FC = () => {
   const handleProjectDevelopment = () => {
     window.open("/project-development?1234", "_blank");

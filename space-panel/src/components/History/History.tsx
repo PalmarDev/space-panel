@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { FaSearch } from "react-icons/fa";
 
@@ -9,6 +9,8 @@ import { LuFolderCheck } from "react-icons/lu";
 import { LuFolderClock } from "react-icons/lu";
 import { LuFolderSync } from "react-icons/lu";
 import { LuFolderSymlink } from "react-icons/lu";
+
+import { Project } from "@/utils/dataInterface";
 
 const typeProjects = [
   {
@@ -33,10 +35,20 @@ const typeProjects = [
   },
 ];
 
-export const History = () => {
+interface HistoryProps {
+  projects: Project[];
+}
+
+const bgColors = ["#848d5a", "#6b776d", "#302626", "#3b543e"];
+
+export const History: React.FC<HistoryProps> = ({ projects }) => {
   const [currentProjects, setCurrentProjects] = useState<string | null>(
     "All Projects"
   );
+
+  useEffect(() => {
+    console.log("projects in History: ", projects);
+  }, [projects]);
 
   return (
     <div className="flex flex-col w-[90%] h-full place-self-center bgred-200  gap-2 ">
@@ -60,8 +72,8 @@ export const History = () => {
         ))}
       </div>
 
-      <div className="flex flex-col  h-[80%]  w-full bg-purple-400 overflowy-hidden place-self-center rounded-md border border-[#6b776d] ">
-        <div className="w-full flex justify-center p-2 py6 items-center  border-b border-b-[#6b776d] bgblue-400 gap-2">
+      <div className="flex flex-col  h-[80%]  w-full bgpurple-400 overflowy-hidden place-self-center rounded-md border border-[#6b776d] ">
+        <div className="w-full flex justify-center p-2 py6 items-center  border-b border-b-[#6b776d] bgblue-800 gap-2 h-[100px]">
           <div className="flex  w-full max-w-[400px] bggreen-400rounded-md ">
             <div className="flex w-full ">
               <input
@@ -75,8 +87,8 @@ export const History = () => {
           </div>
         </div>
 
-        <section className="flex flex-col w-full bg-blue-300 justify-center items-center pt-8 pb-4">
-          <div className="flex flex-col bgred-200 w-[90%] p-4 rounded-3xl bg-[#f0f0ef] ">
+        <section className="flex h-[calc(100%-100px)] flex-col w-full bgblue-300 justifycenter items-center p-4 ">
+          <div className="flex flex-col bgred-200 w-[90%] p-4 rounded-3xl bg-[#f0f0ef] h-full">
             <div className="flex bggreen-200 gap4 text-[#69664c] bgred-300 text-xs sm:text-lg font-bold w-full">
               <div className="w-full w[100px] px-6 py-4 bgpurple-300 flex justify-center items-center text-center">
                 ID
@@ -88,122 +100,47 @@ export const History = () => {
                 Project Manager
               </div>
             </div>
-            <div className="flex flex-col text-xs h-full  overflow-y-auto .noScrollBar  bgred-200 sm:text-sm md:text-base w-full bgslate-400 gap-4 py-8 ">
-              <div className="flex cursor-pointer bg-[#848d5a] rounded-3xl  w-full h-[90px]">
-                <div className="w-full w[100px]  flex justify-center items-center">
-                  12345678
-                </div>
-                <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap-1">
-                  <p>1 Area Pro</p>
-                  <p>BACKYARD</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                </div>
-                <div className="flex w-full w[170px]  justify-center items-center">
-                  Joao Da Silva
-                </div>
-              </div>
-
-              <div className="flex cursor-pointer bg[#848d5a] text-black rounded-3xl  w-full h-[90px]">
-                <div className="w-full w[100px]  flex justify-center items-center">
-                  12345678
-                </div>
-                <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap-1">
-                  <p>1 Area Pro</p>
-                  <p>BACKYARD</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                </div>
-                <div className="flex w-full w[170px]  justify-center items-center">
-                  Joao Da Silva
-                </div>
-              </div>
-
-              <div className="flex cursor-pointer bg-[#6b776d] rounded-3xl  w-full h-[90px]">
-                <div className="w-full w[100px]  flex justify-center items-center">
-                  12345678
-                </div>
-                <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap-1">
-                  <p>1 Area Pro</p>
-                  <p>BACKYARD</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                </div>
-                <div className="flex w-full w[170px]  justify-center items-center">
-                  Joao Da Silva
-                </div>
-              </div>
-
-              <div className="flex cursor-pointer bg[#848d5a] text-black rounded-3xl  w-full h-[90px]">
-                <div className="w-full w[100px]  flex justify-center items-center">
-                  12345678
-                </div>
-                <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap-1">
-                  <p>1 Area Pro</p>
-                  <p>BACKYARD</p>
-                  <p>Lighting Plan</p>
-                </div>
-                <div className="flex w-full w[170px]  justify-center items-center">
-                  Joao Da Silva
-                </div>
-              </div>
-
-              <div className="flex cursor-pointer bg-[#302626] rounded-3xl  w-full h-[90px]">
-                <div className="w-full w[100px]  flex justify-center items-center">
-                  12345678
-                </div>
-                <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap-1">
-                  <p>1 Area Pro</p>
-                  <p>BACKYARD</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                </div>
-                <div className="flex w-full w[170px]  justify-center items-center">
-                  Joao Da Silva
-                </div>
-              </div>
-
-              <div className="flex cursor-pointer bg[#302626] text-black rounded-3xl  w-full h-[90px]">
-                <div className="w-full w[100px]  flex justify-center items-center">
-                  12345678
-                </div>
-                <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap-1">
-                  <p>1 Area Pro</p>
-                  <p>BACKYARD</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                </div>
-                <div className="flex w-full w[170px]  justify-center items-center">
-                  Joao Da Silva
-                </div>
-              </div>
-
-              <div className="flex cursor-pointer bg-[#3b543e]  rounded-3xl  w-full h-[90px]">
-                <div className="w-full w[100px]  flex justify-center items-center">
-                  12345678
-                </div>
-                <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap-1">
-                  <p>1 Area Pro</p>
-                  <p>BACKYARD</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                  <p>Lighting Plan</p>
-                </div>
-                <div className="flex w-full w[170px]  justify-center items-center">
-                  Joao Da Silva
-                </div>
-              </div>
+            <div className="flex flex-col gap-2  w-full bgrose-400 p-2 overflow-y-auto .noScrollBar ">
+              {projects.length === 0 ? (
+                <p className="text-lg text-center">No projects found</p>
+              ) : (
+                projects.map((project, index) => (
+                  <div
+                    className={`flex cursor-pointer ${
+                      index % 2 === 0
+                        ? `bg-[${bgColors[index % bgColors.length]}]`
+                        : "bgwhite text-black"
+                    } rounded-3xl  w-full h-[90px]`}
+                    key={index}
+                  >
+                    <div className="w-full w[100px]  flex justify-center items-center">
+                      {project.name}
+                    </div>
+                    <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap1">
+                      <p className="text-sm">
+                        {project.description.name} {project.description.type}
+                      </p>
+                      <div className="flex max-sm:flex-col gap-1 text-sm">
+                        {project.description.areas.map((area, index) => (
+                          <p key={index}>{area}</p>
+                        ))}
+                      </div>
+                      <div className="flex flex-col gap- text-xs text-center">
+                        {project.description.extras[0]
+                          .split(",")
+                          .map((extra, index) => (
+                            <p key={index}>{extra.trim()}</p>
+                          ))}
+                      </div>
+                    </div>
+                    <div className="flex w-full w[170px]  justify-center items-center">
+                      {project.team.length > 0
+                        ? "Assigned to: "
+                        : "Not assigned yet"}
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </section>

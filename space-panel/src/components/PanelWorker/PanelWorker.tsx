@@ -17,11 +17,7 @@ import { User } from "@/utils/dataInterface";
 import Section from "./Section";
 
 const PanelWorker: React.FC = () => {
-  const { data: session } = useSession();
-
-  console.log("session data}:", session);
-  const userId2 = session?.user?.id;
-  console.log("PanelWorker: User ID2:", userId2);
+  // const { data: session } = useSession();
   const userId = "67cb3bbe39aa155105ab1040";
 
   const { geolocation, fetchGeolocation } = useGeolocation();
@@ -53,17 +49,30 @@ const PanelWorker: React.FC = () => {
     }
   }, [userId]);
 
-  useEffect(() => {
-    console.log("PanelWorker: User data:", user);
-  }, [user]);
-
   const [userName, setUserName] = useState<string>("");
+  const [userRole, setUserRole] = useState<string>("");
 
   useEffect(() => {
     if (user) {
       setUserName(user.name + " " + user.lastname);
+      setUserRole(user.role);
     }
   }, [user]);
+
+  const [projects, setProjects] = useState<Project[]>([]);
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const response = await apiService.getProjects();
+        console.log("respuesta del frontend: ", response);
+        setProjects(response);
+      } catch (err: unknown) {
+        console.log(err);
+      }
+    };
+    fetchProjects();
+  }, [userId]);
 
   const toggleAside = () => {
     setIsAsideOpen((prev) => !prev);
@@ -115,7 +124,7 @@ const PanelWorker: React.FC = () => {
       <NavbarWorker
         userEmail={user?.email}
         userName={userName}
-        role={user?.role}
+        role={userRole}
         geolocation={geolocation}
       />
       <AsideWorker
@@ -129,6 +138,7 @@ const PanelWorker: React.FC = () => {
           closeSiteContainer={closeSiteContainer}
           asideSelectedOption={asideSelectedOption}
           user={user}
+          projects={projects}
         />
       </div>
       <div className="flex p2 bgred-200 absolute bottom-[10px] items-end right-[10px] z-[3000]">

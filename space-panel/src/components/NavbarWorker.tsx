@@ -36,7 +36,7 @@ const Navbar: React.FC<NavbarProps> = ({
         setUserRole("Quality Assurance");
         break;
       default:
-        setUserRole("Desconocido");
+        setUserRole("No role found");
         break;
     }
   }, [role]);
@@ -108,7 +108,7 @@ const Navbar: React.FC<NavbarProps> = ({
             {userEmail}
           </p>
           <p className="textcenter text-sm min-[500px]:text-base drop-shadow-[0_1.8px_1.8px_rgba(0,0,0,0.8)]">
-            {userName}
+            {userName || "User Name"}
           </p>
           <p className="textcenter text-xs min[500px]:text-base drop-shadow-[0_1.8px_1.8px_rgba(0,0,0,0.8)]">
             {userRole}

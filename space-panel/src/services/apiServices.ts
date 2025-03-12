@@ -288,6 +288,20 @@ export const apiService = {
     }
   },
 
+  getQuestionnaires: async (): Promise<ApiResponse<createQuestionnaires[]>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/questionnaires`); // Cambia la URL si es necesario
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener cuestionarios:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+
   getQuestionnaireById: async (
     questionnaireId: string
   ): Promise<ApiResponse<createQuestionnaires>> => {
@@ -339,6 +353,21 @@ export const apiService = {
       const err = error as ApiError;
       console.log(
         "Error al crear el proyecto:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+
+  getProjects: async (): Promise<ApiResponse<Project[]>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/projects`); // Cambia la URL si es necesario
+      console.log("respuesta de la apiService: ", response);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener proyectos:",
         err.response?.data || err.message
       );
       throw error;

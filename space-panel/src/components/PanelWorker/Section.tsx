@@ -1,4 +1,6 @@
 "use client";
+
+import React, { useState, useEffect } from "react";
 import { IoCloseOutline } from "react-icons/io5";
 
 import ProjectsWorker from "@/components/Projects/Projects";
@@ -7,19 +9,23 @@ import { History } from "@/components/History/History";
 import MyProfile from "@/components/MyProfile/MyProfile";
 import WorkCalendar from "@/components/Work-Calendar/WorkCalendar";
 
-import { User } from "@/utils/dataInterface";
+import { User, Project } from "@/utils/dataInterface";
 
 interface SectionProps {
   closeSiteContainer: () => void;
   asideSelectedOption: string;
   user: User | null;
+  projects: Project[];
 }
 
 const Section: React.FC<SectionProps> = ({
   closeSiteContainer,
   asideSelectedOption,
   user,
+  projects,
 }) => {
+  const [activeProjects, setActiveProjects] = useState<Project[]>([]);
+
   return (
     <section
       className="w-full h-full bg-cover bg-no-repeat bg-center"
@@ -53,7 +59,9 @@ const Section: React.FC<SectionProps> = ({
                     <MyProfile user={user} />
                   )}
                   {asideSelectedOption === "projects" && <ProjectsWorker />}
-                  {asideSelectedOption === "history" && <History />}
+                  {asideSelectedOption === "history" && (
+                    <History projects={projects} />
+                  )}
                   {asideSelectedOption === "workcalendar" && <WorkCalendar />}
                 </div>
               </div>

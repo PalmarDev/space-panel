@@ -50,6 +50,10 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
     console.log("projects in History: ", projects);
   }, [projects]);
 
+  const handleProjectDevelopment = (projectId: string) => {
+    window.open(`/project-development?${projectId}`, "_blank");
+  };
+
   return (
     <div className="flex flex-col w-[90%] h-full place-self-center bgred-200  gap-2 ">
       <div className="flex overflow-x-scroll noScrollBar  place-self-center border-[#6b776d] border-2 text-[#6b776d] rounded-md p2 w-[90%] max-w-[405px]">
@@ -73,7 +77,7 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
       </div>
 
       <div className="flex flex-col  h-[80%]  w-full bgpurple-400 overflowy-hidden place-self-center rounded-md border border-[#6b776d] ">
-        <div className="w-full flex justify-center p-2 py6 items-center  border-b border-b-[#6b776d] bgblue-800 gap-2 h-[100px]">
+        <div className="w-full flex justify-center p-2 py6 items-center  border-b border-b-[#6b776d] bgblue-800 gap-2 py-2 h[100px]">
           <div className="flex  w-full max-w-[400px] bggreen-400rounded-md ">
             <div className="flex w-full ">
               <input
@@ -87,7 +91,7 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
           </div>
         </div>
 
-        <section className="flex h-[calc(100%-100px)] flex-col w-full bgblue-300 justifycenter items-center p-4 ">
+        <section className="flex h-[90%] flex-col w-full bgblue-300 justifycenter items-center p-4 ">
           <div className="flex flex-col bgred-200 w-[90%] p-4 rounded-3xl bg-[#f0f0ef] h-full">
             <div className="flex bggreen-200 gap4 text-[#69664c] bgred-300 text-xs sm:text-lg font-bold w-full">
               <div className="w-full w[100px] px-6 py-4 bgpurple-300 flex justify-center items-center text-center">
@@ -112,6 +116,7 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
                         : "bgwhite text-black"
                     } rounded-3xl  w-full h-[90px]`}
                     key={index}
+                    onClick={() => handleProjectDevelopment(project._id)}
                   >
                     <div className="w-full w[100px]  flex justify-center items-center">
                       {project.name}

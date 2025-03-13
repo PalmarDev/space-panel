@@ -5,6 +5,8 @@ import apiClient from "./apiClients";
 const NEXT_URL_API = process.env.NEXT_PUBLIC_NEXT_API_URL;
 
 import {
+  ApiResponse,
+  ApiError,
   CreateCustomer,
   Customer,
   User,
@@ -20,23 +22,6 @@ import {
   GetProjectsByPurchasesId,
   question,
 } from "@/utils/dataInterface";
-
-interface ApiResponse<T = unknown> {
-  data: T;
-  message?: string; // Agregamos 'message' como opcional
-  sessionUrl?: string;
-}
-
-interface ApiError {
-  response?: {
-    data: {
-      message?: string;
-      error?: string;
-      statusCode?: number;
-    };
-  };
-  message: string;
-}
 
 export const apiService = {
   createCustomer: async (
@@ -177,6 +162,20 @@ export const apiService = {
     }
   },
 
+  getPurchases: async (): Promise<ApiResponse<Purchase[]>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/purchases`);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener compras:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+
   getPurchasesByCustomerId: async (
     customerId: string
   ): Promise<ApiResponse<DetailedPurchase[]>> => {
@@ -189,6 +188,20 @@ export const apiService = {
       const err = error as ApiError;
       console.log(
         "Error al obtener compras por cliente:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+
+  getTransactions: async (): Promise<ApiResponse<Transaction[]>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/transactions`);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener transacciones:",
         err.response?.data || err.message
       );
       throw error;

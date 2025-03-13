@@ -9,13 +9,17 @@ import { History } from "@/components/History/History";
 import MyProfile from "@/components/MyProfile/MyProfile";
 import WorkCalendar from "@/components/Work-Calendar/WorkCalendar";
 
-import { User, Project } from "@/utils/dataInterface";
+import Purchases from "@/components/Purchases/Purchases";
+
+import { User, Project, Purchase, Transaction } from "@/utils/dataInterface";
 
 interface SectionProps {
   closeSiteContainer: () => void;
   asideSelectedOption: string;
   user: User | null;
   projects: Project[];
+  purchases: Purchase[];
+  transactions: Transaction[];
 }
 
 const Section: React.FC<SectionProps> = ({
@@ -23,6 +27,8 @@ const Section: React.FC<SectionProps> = ({
   asideSelectedOption,
   user,
   projects,
+  purchases,
+  transactions,
 }) => {
   const [activeProjects, setActiveProjects] = useState<Project[]>([]);
 
@@ -53,16 +59,24 @@ const Section: React.FC<SectionProps> = ({
                 </div>
                 <div
                   id="site"
-                  className={`h-full w-full bggreen-300 overflow-y-scroll noScrollBar rounded-b-3xl`}
+                  className={`h-full w-full bggreen-300 overflow-y-auto .noScrollBar rounded-b-3xl`}
                 >
                   {asideSelectedOption === "myprofile" && user && (
                     <MyProfile user={user} />
                   )}
-                  {asideSelectedOption === "projects" && <ProjectsWorker />}
+                  {asideSelectedOption === "projects" && (
+                    <ProjectsWorker projects={projects} />
+                  )}
                   {asideSelectedOption === "history" && (
                     <History projects={projects} />
                   )}
                   {asideSelectedOption === "workcalendar" && <WorkCalendar />}
+                  {asideSelectedOption === "purchases" && (
+                    <Purchases
+                      purchases={purchases}
+                      transactions={transactions}
+                    />
+                  )}
                 </div>
               </div>
             </div>

@@ -1,3 +1,20 @@
+export interface ApiResponse<T = unknown> {
+  data: T;
+  message?: string; // Agregamos 'message' como opcional
+  sessionUrl?: string;
+}
+
+export interface ApiError {
+  response?: {
+    data: {
+      message?: string;
+      error?: string;
+      statusCode?: number;
+    };
+  };
+  message: string;
+}
+
 export interface CreateCustomer {
   name: string;
   lastname: string;
@@ -87,6 +104,7 @@ export interface Transaction {
   amount: number;
   createdAt: string;
   updatedAt: string;
+  currency: string;
 }
 
 export interface CreatePurchase {

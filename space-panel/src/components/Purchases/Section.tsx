@@ -2,6 +2,7 @@
 
 import React from "react";
 import { CgDetailsMore } from "react-icons/cg";
+import { Tooltip } from "@heroui/tooltip";
 
 import { Purchase, Transaction } from "@/utils/dataInterface";
 
@@ -30,7 +31,7 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
         <div className="flex flex-col bgyellow-200 gap-1 p-1 overflow-y-auto .noScrollBar w-[80%]">
           {purchases.length === 0 ? (
             <div>
-              <p>No purchases found</p>
+              <p className="text-black text-center">No purchases found</p>
             </div>
           ) : (
             purchases.map((purchase, index) => (
@@ -43,11 +44,16 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
                   onClick={() => togglePurchase(`purchaseContainer-${index}`)}
                 >
                   <div className="flex justify-center items-center p-2 bgred-300">
-                    <CgDetailsMore className="" />
+                    <Tooltip
+                      content="Show purchase details"
+                      className="bg-[#848d5a] text-xs text-gray-200"
+                    >
+                      <CgDetailsMore className="" />
+                    </Tooltip>
                   </div>
-                  <div className="flex">
-                    <p className="p-2">{index + 1}</p>
-                    <p className="p-2">{purchase.createdAt}</p>
+                  <div className="flex flex-col pl-3 bgred-300 w-full">
+                    <p className="p2 font-bold">{purchase.name}</p>
+                    <p className="p2">{purchase.createdAt}</p>
                   </div>
                 </div>
                 <div
@@ -62,9 +68,11 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
                       {purchase.product.type}
                     </p>
                   </div>
-                  <p className="transition-all duration-600">
-                    Price: {purchase.total}$
-                  </p>
+                  <div className="flex bg-red-300">
+                    <p className="transition-all duration-600">
+                      Price: {purchase.total}$
+                    </p>
+                  </div>
                   <div className="flex flex-col">
                     <h2>Extras: </h2>
                     <div className="flex flex-col pl-2">
@@ -92,7 +100,7 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
         <div className="flex flex-col bgred-300 overflow-y-auto .noScrollBar gap-1 p-1 w-[80%]">
           {transactions.length === 0 ? (
             <div>
-              <p>No transactions found</p>
+              <p className="text-black text-center">No transactions found</p>
             </div>
           ) : (
             transactions.map((transaction, index) => (
@@ -107,7 +115,12 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
                   }
                 >
                   <div className="flex justify-center items-center p-2 bgred-300">
-                    <CgDetailsMore className="" />
+                    <Tooltip
+                      content="Show transaction details"
+                      className="bg-[#848d5a] text-xs text-gray-200"
+                    >
+                      <CgDetailsMore className="" />
+                    </Tooltip>
                   </div>
                   <div className="flex">
                     <p className="p-2">{index + 1}</p>

@@ -14,12 +14,12 @@ export async function GET(req: NextRequest) {
     });
     const nodeToken = tokenData?.token;
 
-    if (!nodeToken) {
-      return NextResponse.json(
-        { error: "Unauthorized: No token provided" },
-        { status: 401 }
-      );
-    }
+    // if (!nodeToken) {
+    //   return NextResponse.json(
+    //     { error: "Unauthorized: No token provided" },
+    //     { status: 401 }
+    //   );
+    // }
 
     const response = await axios.get(`${BACKEND_URL}/questionnaires`, {
       headers: {
@@ -51,12 +51,12 @@ export async function POST(req: NextRequest) {
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
     const nodeToken = token?.token;
 
-    if (!nodeToken) {
-      return NextResponse.json(
-        { error: "Unauthorized: No token provided" },
-        { status: 401 }
-      );
-    }
+    // if (!nodeToken) {
+    //   return NextResponse.json(
+    //     { error: "Unauthorized: No token provided" },
+    //     { status: 401 }
+    //   );
+    // }
 
     const body = await req.json();
     const response = await axios.post(`${BACKEND_URL}/questionnaires`, body, {

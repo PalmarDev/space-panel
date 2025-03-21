@@ -46,6 +46,17 @@ export interface Customer {
   birthdate: string;
 }
 
+export interface FilteredCustomerInfo {
+  name: string;
+  lastname: string;
+  email: string;
+  phone: {
+    areaCode: string;
+    number: string;
+  };
+  skype: string;
+}
+
 export interface User {
   _id: string;
   name: string;
@@ -128,6 +139,7 @@ export interface CreatePurchase {
 }
 
 export interface Purchase {
+  name: string;
   customer: string;
   product: string;
   selectedAreas: [
@@ -148,6 +160,7 @@ export interface Purchase {
 }
 
 export interface DetailedPurchase {
+  name: string;
   _id: string;
   customer: Customer;
   product: Product;
@@ -323,4 +336,16 @@ export interface question {
   people?: number; // Número de personas asociadas
   files?: string[]; // Archivos subidos por el cliente
   questionnaireId: string | undefined;
+}
+export interface File {
+  _id: string;
+  createdAt: Date;
+  deletedAt: Date | null;
+  filename: string;
+  originalname: string;
+  path: string;
+  project: string;
+  softDelete: boolean;
+  updatedAt: Date;
+  category: string;
 }

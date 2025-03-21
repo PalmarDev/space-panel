@@ -456,4 +456,23 @@ export const apiService = {
       throw error;
     }
   },
+
+  getFilesByProjectId: async (
+    projectId: string
+  ): Promise<ApiResponse<File[]>> => {
+    try {
+      const response = await apiClient.get(
+        `${NEXT_URL_API}/files/${projectId}`
+      );
+      console.log("respuesta de la apiService files by project id: ", response);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener archivos:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
 };

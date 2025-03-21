@@ -3,23 +3,22 @@
 import React, { useEffect, useState } from "react";
 
 import { FaSearch } from "react-icons/fa";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 import { MdOutlineFolderCopy } from "react-icons/md";
-import { LuFolderCheck } from "react-icons/lu";
+// import { LuFolderCheck } from "react-icons/lu";
 import { LuFolderClock } from "react-icons/lu";
 import { LuFolderSync } from "react-icons/lu";
 import { LuFolderSymlink } from "react-icons/lu";
 
 import { Project } from "@/utils/dataInterface";
 
+import { Tooltip } from "@heroui/tooltip";
+
 const typeProjects = [
   {
     name: "All Projects",
     icon: <MdOutlineFolderCopy className="" />,
-  },
-  {
-    name: "Pending",
-    icon: <LuFolderCheck className="" />,
   },
   {
     name: "Development",
@@ -39,7 +38,7 @@ interface HistoryProps {
   projects: Project[];
 }
 
-const bgColors = ["#848d5a", "#6b776d", "#302626", "#3b543e"];
+// const bgColors = ["#848d5a", "#6b776d", "#302626", "#3b543e"];
 
 export const History: React.FC<HistoryProps> = ({ projects }) => {
   const [currentProjects, setCurrentProjects] = useState<string | null>(
@@ -56,7 +55,7 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
 
   return (
     <div className="flex flex-col w-[90%] h-full place-self-center bgred-200  gap-2 ">
-      <div className="flex overflow-x-scroll noScrollBar  place-self-center border-[#6b776d] border-2 text-[#6b776d] rounded-md p2 w-[90%] max-w-[405px]">
+      <div className="flex overflow-x-scroll noScrollBar  place-self-center border-[#6b776d] border-2 text-[#6b776d] rounded-md p2 w-[90%] max-w-[335px]">
         {typeProjects.map((project, index) => (
           <div className={`flex justify-center items-center p-1 `} key={index}>
             <p
@@ -104,44 +103,62 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
                 Project Manager
               </div>
             </div>
-            <div className="flex flex-col gap-2  w-full bgrose-400 p-2 overflow-y-auto .noScrollBar ">
+            <div className="flex flex-col gap-8 w-full bgrose-400 p-2 overflow-y-auto .noScrollBar ">
               {projects.length === 0 ? (
-                <p className="text-lg text-center">No projects found</p>
+                <p className="text-lg text-center text-black">
+                  No projects found
+                </p>
               ) : (
                 projects.map((project, index) => (
                   <div
-                    className={`flex cursor-pointer ${
+                    className={`min-h-[100px] max-h-[100px] flex ${
                       index % 2 === 0
-                        ? `bg-[${bgColors[index % bgColors.length]}]`
-                        : "bgwhite text-black"
-                    } rounded-3xl  w-full h-[90px]`}
+                        ? `border-4 border-[#848d5a] text-black`
+                        : "bg-[#848d5a] text-white"
+                    } rounded-3xl  w-full relative`}
                     key={index}
-                    onClick={() => handleProjectDevelopment(project._id)}
                   >
-                    <div className="w-full w[100px]  flex justify-center items-center">
-                      {project.name}
+                    <div className="bgred-300 absolute top-3 left-3">
+                      <Tooltip
+                        content="Visit project's page"
+                        className="bg-[#6b776d] text-xs rounded-md"
+                      >
+                        <FaExternalLinkAlt
+                          className={`text-lg  cursor-pointer ${
+                            index % 2 === 0
+                              ? "text-gray-500"
+                              : "text-gray-200 p1"
+                          }`}
+                          onClick={() => handleProjectDevelopment(project._id)}
+                        />
+                      </Tooltip>
                     </div>
-                    <div className="flex w-full overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap1">
-                      <p className="text-sm">
-                        {project.description.name} {project.description.type}
-                      </p>
-                      <div className="flex max-sm:flex-col gap-1 text-sm">
-                        {project.description.areas.map((area, index) => (
-                          <p key={index}>{area}</p>
-                        ))}
+                    <div className="flex w-full">
+                      <div className="w-full   flex justify-center items-center">
+                        {project.name}
                       </div>
-                      <div className="flex flex-col gap- text-xs text-center">
-                        {project.description.extras[0]
-                          .split(",")
-                          .map((extra, index) => (
-                            <p key={index}>{extra.trim()}</p>
+                      <div className="flex w-full py-1 overflow-y-auto noScrollBar max-h-[90px] w[150px]  flex-col justifycenter items-center gap1">
+                        <p className="text-sm">
+                          {project.description.name} {project.description.type}
+                        </p>
+                        <div className="flex max-sm:flex-col gap-1 text-sm">
+                          {project.description.areas.map((area, index) => (
+                            <p key={index}>{area}</p>
                           ))}
+                        </div>
+                        <div className="flex flex-col gap- text-xs text-center">
+                          {project.description.extras[0]
+                            .split(",")
+                            .map((extra, index) => (
+                              <p key={index}>{extra.trim()}</p>
+                            ))}
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex w-full w[170px]  justify-center items-center">
-                      {project.team.length > 0
-                        ? "Assigned to: "
-                        : "Not assigned yet"}
+                      <div className="flex w-full w[170px]  justify-center items-center">
+                        {project.team.length > 0
+                          ? "Assigned to: "
+                          : "Not assigned yet"}
+                      </div>
                     </div>
                   </div>
                 ))

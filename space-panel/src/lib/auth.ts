@@ -53,7 +53,7 @@ export const authOptions: NextAuthOptions = {
 
             // Devolver un objeto de usuario con las propiedades personalizadas
             return {
-              id: session.customerId,
+              id: session.userId,
               token: session.token.node,
               sessionId: session._id,
               role: session.role,

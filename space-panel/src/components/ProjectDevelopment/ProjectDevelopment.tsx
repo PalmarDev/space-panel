@@ -39,15 +39,20 @@ const ProjectDevelopment: React.FC = () => {
       const fetchCustomer = async () => {
         try {
           const response: ApiResponse<User> = await apiService.getUser(userId);
-          console.log("response de user en project development: ", response);
           setUser(response);
         } catch (err: unknown) {
-          console.log(err);
+          console.error(err);
         }
       };
       fetchCustomer();
     }
   }, [userId]);
+
+  useEffect(() => {
+    if (user) {
+      console.log("Project Development: user - ", user);
+    }
+  }, [user]);
 
   const [userName, setUserName] = useState<string>("");
   const [userRole, setUserRole] = useState<string>("");
@@ -58,9 +63,10 @@ const ProjectDevelopment: React.FC = () => {
       setUserRole(user.role);
     }
   }, [user]);
+
   const projectId = searchParams?.keys().next().value ?? "";
   useEffect(() => {
-    console.log("projectId: ", projectId);
+    console.log("Project Development: projectId - ", projectId);
   }, [projectId]);
   const [questionnaireId, setQuestionnaireId] = useState<string>("");
 
@@ -82,7 +88,6 @@ const ProjectDevelopment: React.FC = () => {
     const fetchFiles = async () => {
       try {
         const response = await apiService.getFilesByProjectId(projectId);
-        console.log("response de files en project development: ", response);
         if (response) {
           setFiles(response.files);
         }
@@ -95,7 +100,7 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectId]);
 
   useEffect(() => {
-    console.log("files: ", files);
+    console.log("Project Development: files - ", files);
   }, [files]);
 
   useEffect(() => {
@@ -106,13 +111,8 @@ const ProjectDevelopment: React.FC = () => {
     const fetchCustomerById = async () => {
       try {
         if (projectData?.purchase.customer) {
-          console.log("Customer ID: ", projectData?.purchase.customer);
           const customerId = projectData?.purchase.customer;
           const response = await apiService.getCustomer(customerId);
-          console.log(
-            "response de Customer en project development: ",
-            response
-          );
           if (response) {
             setCustomerData(response.data);
           }
@@ -126,7 +126,7 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectData]);
 
   useEffect(() => {
-    console.log("customerData: ", customerData);
+    console.log("Project Development: customerData - ", customerData);
   }, [customerData]);
 
   useEffect(() => {
@@ -146,15 +146,13 @@ const ProjectDevelopment: React.FC = () => {
   }, [customerData]);
 
   useEffect(() => {
-    console.log("customerInfo: ", customerInfo);
+    console.log("Project Development: customerInfo - ", customerInfo);
   }, [customerInfo]);
 
   useEffect(() => {
-    console.log("getProjectById: ");
     const fetchProject = async () => {
       try {
         const response = await apiService.getProjectById(projectId);
-        console.log("response de getProjectById: ", response);
         if (response) {
           setProjectData(response);
         }
@@ -167,72 +165,26 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectId]);
 
   useEffect(() => {
-    console.log("projectData: ", projectData);
+    console.log("Project Development: projectData - ", projectData);
   }, [projectData]);
 
-  const fetchQuestionnaireData = async () => {
-    if (questionnaireId) {
-      try {
-        const response = await apiService.getQuestionnaireById(questionnaireId);
-        console.log("response de getQuestionnaireById: ", response);
-        if (response) {
-          setQuestionnaireData(response.questionnaire.questions);
-        }
-      } catch (error) {
-        console.error("Error al obtener los datos del questionnaire:", error);
-      }
-    }
-  };
-
   useEffect(() => {
+    const fetchQuestionnaireData = async () => {
+      if (questionnaireId) {
+        try {
+          const response = await apiService.getQuestionnaireById(
+            questionnaireId
+          );
+          if (response) {
+            setQuestionnaireData(response.questionnaire.questions);
+          }
+        } catch (error) {
+          console.error("Error al obtener los datos del questionnaire:", error);
+        }
+      }
+    };
     fetchQuestionnaireData();
   }, [questionnaireId]);
-
-  const [answersGeneral, setAnswersGeneral] = useState<question[]>([]);
-  const [answersBackyard, setAnswersBackyard] = useState<question[]>([]);
-  const [answersFrontyard, setAnswersFrontyard] = useState<question[]>([]);
-  const [answersExtra, setAnswersExtra] = useState<question[]>([]);
-
-  useEffect(() => {
-    if (questionnaireData && questionnaireData.length > 0) {
-      const generalQuestions: question[] = questionnaireData
-        .filter((question) => question.question.category === "General")
-        .map((question) => question.question);
-
-      setAnswersGeneral(generalQuestions);
-
-      const backyardQuestions: question[] = questionnaireData
-        .filter((question) => question.question.category === "Backyard")
-        .map((question) => question.question);
-
-      setAnswersBackyard(backyardQuestions);
-
-      const frontyardQuestions: question[] = questionnaireData
-        .filter((question) => question.question.category === "Frontyard")
-        .map((question) => question.question);
-
-      setAnswersFrontyard(frontyardQuestions);
-
-      const extraQuestions: question[] = questionnaireData
-        .filter((question) => question.question.category === "Extra")
-        .map((question) => question.question);
-
-      setAnswersExtra(extraQuestions);
-    }
-  }, [questionnaireData]);
-
-  useEffect(() => {
-    console.log("answersGeneral: ", answersGeneral);
-  }, [answersGeneral]);
-  useEffect(() => {
-    console.log("answersBackyard: ", answersBackyard);
-  }, [answersBackyard]);
-  useEffect(() => {
-    console.log("answersFrontyard: ", answersFrontyard);
-  }, [answersFrontyard]);
-  useEffect(() => {
-    console.log("answersExtra: ", answersExtra);
-  }, [answersExtra]);
 
   return (
     <main className="flex flex-col w-full bggreen-400 relative h-full">
@@ -246,7 +198,7 @@ const ProjectDevelopment: React.FC = () => {
       </div>
       <div className="flex flex-col w-full h-full bgred-300 z[0]">
         <Section
-          answersGeneral={answersGeneral}
+          questionnaireData={questionnaireData}
           project={projectData}
           customer={customerInfo}
           files={files}

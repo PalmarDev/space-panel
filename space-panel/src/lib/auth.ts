@@ -7,6 +7,7 @@ declare module "next-auth" {
     id: string;
     token: string; // Token generado en el backend
     sessionId: string;
+    role: string;
   }
   interface Session {
     user: User;
@@ -18,6 +19,7 @@ declare module "next-auth/jwt" {
     userId?: string;
     token?: string;
     sessionId?: string;
+    role?: string;
   }
 }
 
@@ -54,6 +56,7 @@ export const authOptions: NextAuthOptions = {
               id: session.customerId,
               token: session.token.node,
               sessionId: session._id,
+              role: session.role,
             };
           }
 
@@ -83,6 +86,7 @@ export const authOptions: NextAuthOptions = {
         token.userId = user.id;
         token.token = user.token;
         token.sessionId = user.sessionId;
+        token.role = user.role;
       }
       return token;
     },
@@ -91,6 +95,7 @@ export const authOptions: NextAuthOptions = {
         id: token.userId!,
         token: token.token!,
         sessionId: token.sessionId!,
+        role: token.role!,
       };
       return session;
     },

@@ -18,7 +18,7 @@ import Section from "./Section";
 
 const PanelWorker: React.FC = () => {
   const { data: session } = useSession();
-  const userId = "67cb3bbe39aa155105ab1040";
+  const userId = session?.user?.id;
 
   const { geolocation, fetchGeolocation } = useGeolocation();
 

@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useGeolocation } from "@/context/GeolocationContext";
-
+import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 
 import NavbarWorker from "../NavbarWorker";
@@ -33,7 +33,13 @@ const ProjectDevelopment: React.FC = () => {
   const { geolocation, fetchGeolocation } = useGeolocation();
   const searchParams = useSearchParams();
   const [user, setUser] = useState<User | null>(null); // usuario inicializado como `null`
-  const userId = "67cb3bbe39aa155105ab1040";
+  const sessionData = useSession();
+  const { data: session } = useSession();
+  const userId = session?.user?.id;
+  useEffect(() => {
+    console.log("1. Project Development: data - ", sessionData);
+  }, [sessionData]);
+  // const userId = "67cb3bbe39aa155105ab1040";
   useEffect(() => {
     if (userId) {
       const fetchCustomer = async () => {
@@ -50,7 +56,7 @@ const ProjectDevelopment: React.FC = () => {
 
   useEffect(() => {
     if (user) {
-      console.log("Project Development: user - ", user);
+      console.log("2. Project Development: user - ", user);
     }
   }, [user]);
 
@@ -66,7 +72,7 @@ const ProjectDevelopment: React.FC = () => {
 
   const projectId = searchParams?.keys().next().value ?? "";
   useEffect(() => {
-    console.log("Project Development: projectId - ", projectId);
+    console.log("3. Project Development: projectId - ", projectId);
   }, [projectId]);
   const [questionnaireId, setQuestionnaireId] = useState<string>("");
 
@@ -100,7 +106,7 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectId]);
 
   useEffect(() => {
-    console.log("Project Development: files - ", files);
+    console.log("4. Project Development: files - ", files);
   }, [files]);
 
   useEffect(() => {
@@ -126,7 +132,7 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectData]);
 
   useEffect(() => {
-    console.log("Project Development: customerData - ", customerData);
+    console.log("5. Project Development: customerData - ", customerData);
   }, [customerData]);
 
   useEffect(() => {
@@ -146,7 +152,7 @@ const ProjectDevelopment: React.FC = () => {
   }, [customerData]);
 
   useEffect(() => {
-    console.log("Project Development: customerInfo - ", customerInfo);
+    console.log("6. Project Development: customerInfo - ", customerInfo);
   }, [customerInfo]);
 
   useEffect(() => {
@@ -165,7 +171,7 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectId]);
 
   useEffect(() => {
-    console.log("Project Development: projectData - ", projectData);
+    console.log("7. Project Development: projectData - ", projectData);
   }, [projectData]);
 
   useEffect(() => {

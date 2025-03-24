@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { apiService } from "@/services/apiServices";
 import { useSession } from "next-auth/react";
@@ -49,7 +49,7 @@ const PanelWorker: React.FC = () => {
           const response: ApiResponse<User> = await apiService.getUser(userId);
           setUser(response);
         } catch (err: unknown) {
-          console.log(err);
+          console.error(err);
         }
       };
       fetchCustomer();
@@ -72,18 +72,17 @@ const PanelWorker: React.FC = () => {
     const fetchProjects = async () => {
       try {
         const response: ApiResponse<Project[]> = await apiService.getProjects();
-        console.log("respuesta de projects del frontend: ", response);
         setProjects(response);
       } catch (err: unknown) {
-        console.log(err);
+        console.error(err);
       }
     };
     fetchProjects();
   }, [userId]);
 
-  useEffect(() => {
-    console.log("projects en projects UE: ", projects);
-  }, [projects]);
+  // useEffect(() => {
+  //   console.log("projects en projects UE: ", projects);
+  // }, [projects]);
 
   const [purchases, setPurchases] = useState<Purchase[]>([]);
 
@@ -91,10 +90,9 @@ const PanelWorker: React.FC = () => {
     const fetchPurchases = async () => {
       try {
         const response: ApiResponse<Purchase[]> = await apiService.getPurchases();
-        console.log("respuesta de purchases del frontend: ", response);
         setPurchases(response.data);
       } catch (err: unknown) {
-        console.log(err);
+        console.error(err);
       }
     };
     fetchPurchases();
@@ -110,10 +108,9 @@ const PanelWorker: React.FC = () => {
     const fetchTransactions = async () => {
       try {
         const response: ApiResponse<Transaction[]> = await apiService.getTransactions();
-        console.log("respuesta de transaction del frontend: ", response);
         setTransactions(response.data);
       } catch (err: unknown) {
-        console.log(err);
+        console.error(err);
       }
     };
     fetchTransactions();

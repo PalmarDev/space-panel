@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import { FaSearch } from "react-icons/fa";
 import { FaExternalLinkAlt } from "react-icons/fa";
@@ -45,9 +45,9 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
     "All Projects"
   );
 
-  useEffect(() => {
-    console.log("projects in History: ", projects);
-  }, [projects]);
+  // useEffect(() => {
+  //   console.log("projects in History: ", projects);
+  // }, [projects]);
 
   const handleProjectDevelopment = (projectId: string) => {
     window.open(`/project-development?${projectId}`, "_blank");

@@ -3,16 +3,15 @@
 import React, { useEffect, useState } from "react";
 
 import { question } from "@/utils/dataInterface";
-import { div } from "framer-motion/client";
 
 interface QuestionContentProps {
   question: question;
 }
 
 const QuestionContent: React.FC<QuestionContentProps> = ({ question }) => {
-  useEffect(() => {
-    console.log("question en QuestionContent: ", question);
-  }, [question]);
+  // useEffect(() => {
+  //   console.log("question en QuestionContent: ", question);
+  // }, [question]);
   return (
     <div className="flex flex-col">
       <div className="flex gap-1">

@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { apiService } from "@/services/apiServices";
 import { useSession } from "next-auth/react";

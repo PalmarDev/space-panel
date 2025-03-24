@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useGeolocation } from "@/context/GeolocationContext";
-
+import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 
 import NavbarWorker from "../NavbarWorker";
@@ -33,7 +33,12 @@ const ProjectDevelopment: React.FC = () => {
   const { geolocation, fetchGeolocation } = useGeolocation();
   const searchParams = useSearchParams();
   const [user, setUser] = useState<User | null>(null); // usuario inicializado como `null`
-  const userId = "67cb3bbe39aa155105ab1040";
+  const { data: session } = useSession();
+  const userId = session?.user?.id;
+  useEffect(() => {
+    console.log("Project Development: userId - ", userId);
+  }, [userId]);
+  // const userId = "67cb3bbe39aa155105ab1040";
   useEffect(() => {
     if (userId) {
       const fetchCustomer = async () => {

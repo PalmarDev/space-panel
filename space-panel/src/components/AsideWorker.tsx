@@ -19,6 +19,7 @@ interface AsideProps {
   isAsideOpen: boolean;
   toggleSiteContainer: (tag: string) => void;
   asideSelectedOption: string;
+  userRole: string | undefined;
 }
 
 interface Option {
@@ -66,12 +67,17 @@ const Aside: React.FunctionComponent<AsideProps> = ({
   isAsideOpen,
   toggleSiteContainer,
   asideSelectedOption,
+  userRole,
 }) => {
   const handleLogOut = () => {
     localStorage.clear();
     sessionStorage.clear();
     window.location.href = "/";
   };
+
+  const filteredOptions = asideOptions.filter(
+    (option) => option.tag !== "purchases" || userRole === "ADMIN"
+  );
   return (
     <aside
       className={` ${
@@ -83,7 +89,7 @@ const Aside: React.FunctionComponent<AsideProps> = ({
         className="flex flex-col gap-3  w-full  bgrose-300 "
       >
         <div className="flex flex-col">
-          {asideOptions.map((option) => (
+          {filteredOptions.map((option) => (
             <div
               className={` flex  hover:bg-white/20 w-full ${
                 asideSelectedOption === option.tag ? "bg-white/20" : ""

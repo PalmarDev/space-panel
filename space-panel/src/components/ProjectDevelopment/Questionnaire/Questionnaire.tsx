@@ -11,7 +11,7 @@ import QuestionContent from "./QuestionContent";
 
 interface QuestionnaireProps {
   projectAreas: string[] | undefined;
-  questionnaireData: question[];
+  questionnaireData: question[] | null;
 }
 const Questionnaire: React.FC<QuestionnaireProps> = ({
   projectAreas,
@@ -72,7 +72,10 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({
     console.log("Project Development Componente: answersExtra: ", answersExtra);
   }, [answersExtra]);
   return (
-    <div id="questionnaire" className="flex justify-center items-center py-8">
+    <div
+      id="questionnaire"
+      className="flex justify-center items-center py-8 text-black"
+    >
       <div className="flex flex-col bg-[#f3f3f3] rounded-[60px] w-[90%] p-20">
         <div className="flex flex-col w-full bgyellow-300 gap-2">
           <div className="flex border-l-8 border-l-[#6d786f] py-2 pl-4">

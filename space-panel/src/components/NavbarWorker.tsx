@@ -99,7 +99,7 @@ const Navbar: React.FC<NavbarProps> = ({
   }, [latitude, longitude]);
 
   return (
-    <nav className=" flex h-[100px]  top-0 bg-black/50 w-full py-4 bgred-300 justify-between items-center  px-4 ">
+    <nav className=" flex h-[100px] z-[1000]  top-0 bg-black/50 w-full py-4 bgred-300 justify-between items-center  px-4 ">
       <Link id="logoNavbar" className="flex bgred-200" href="/panel-worker">
         <Image
           className="h-full place-self-center max-w-[150px]  drop-shadow-[0_1.8px_1.8px_rgba(0,0,0,0.8)]"
@@ -109,7 +109,7 @@ const Navbar: React.FC<NavbarProps> = ({
       </Link>
       <div
         id="profileNavbar"
-        className="flex justify-center items-center  gap-2 text[#6b776d] text-white h-full bgred-300"
+        className="flex justify-center items-center  gap-2 text[#6b776d] text-white h-full p-2 bgred-300"
       >
         <div className="flex flex-col max-[350px]:hidden justify-center items-end bggreen-300 ">
           <p className="textcenter text-xs min[500px]:text-base drop-shadow-[0_1.8px_1.8px_rgba(0,0,0,0.8)]">

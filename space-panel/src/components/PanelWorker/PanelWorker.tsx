@@ -12,25 +12,27 @@ import AsideWorker from "@/components/AsideWorker";
 
 import ChatModal from "@/components/ChatModal";
 
-import { User, Project, Purchase, ApiResponse, Transaction } from "@/utils/dataInterface";
+import {
+  User,
+  Project,
+  Purchase,
+  ApiResponse,
+  Transaction,
+} from "@/utils/dataInterface";
 
 import Section from "./Section";
 
 const PanelWorker: React.FC = () => {
   const { data: session } = useSession();
   const userId = session?.user?.id;
+  const userRole = session?.user?.role;
 
   const { geolocation, fetchGeolocation } = useGeolocation();
 
   const [isAsideOpen, setIsAsideOpen] = useState<boolean>(true);
-  const [asideSelectedOption, setAsideSelectedOption] = useState<string>("projects");
+  const [asideSelectedOption, setAsideSelectedOption] =
+    useState<string>("projects");
   const [loading, setLoading] = useState<boolean>(true);
-
-  const sessionData = session?.user;
-
-  useEffect(() => {
-    console.log("Session", sessionData);
-  }, [sessionData]);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -57,12 +59,10 @@ const PanelWorker: React.FC = () => {
   }, [userId]);
 
   const [userName, setUserName] = useState<string>("");
-  const [userRole, setUserRole] = useState<string>("");
 
   useEffect(() => {
     if (user) {
       setUserName(user.name + " " + user.lastname);
-      setUserRole(user.role);
     }
   }, [user]);
 
@@ -89,7 +89,8 @@ const PanelWorker: React.FC = () => {
   useEffect(() => {
     const fetchPurchases = async () => {
       try {
-        const response: ApiResponse<Purchase[]> = await apiService.getPurchases();
+        const response: ApiResponse<Purchase[]> =
+          await apiService.getPurchases();
         setPurchases(response.data);
       } catch (err: unknown) {
         console.error(err);
@@ -107,7 +108,8 @@ const PanelWorker: React.FC = () => {
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
-        const response: ApiResponse<Transaction[]> = await apiService.getTransactions();
+        const response: ApiResponse<Transaction[]> =
+          await apiService.getTransactions();
         setTransactions(response.data);
       } catch (err: unknown) {
         console.error(err);
@@ -156,17 +158,17 @@ const PanelWorker: React.FC = () => {
   };
 
   return loading ? (
-    <div className='bgwhite absolute h-full w-full top-0 z-[1000] bgred-300 flex justify-center items-center'>
-      <video autoPlay muted className='objectcover h-full w-full max-w-[650px]'>
+    <div className="bgwhite absolute h-full w-full top-0 z-[1000] bgred-300 flex justify-center items-center">
+      <video autoPlay muted className="objectcover h-full w-full max-w-[650px]">
         <source
-          src='https://github.com/BPM94/SCCTMD/raw/main/LoadingAnimationSpaceCreation.mp4'
-          type='video/mp4'
+          src="https://github.com/BPM94/SCCTMD/raw/main/LoadingAnimationSpaceCreation.mp4"
+          type="video/mp4"
         />
         Your browser does not support the video tag.
       </video>
     </div>
   ) : (
-    <main className='flex flex-col h-full w-full relative bgrose-400 gap-2'>
+    <main className="flex flex-col h-full w-full relative bgrose-400 gap-2">
       <NavbarWorker
         userEmail={user?.email}
         userName={userName}
@@ -178,8 +180,9 @@ const PanelWorker: React.FC = () => {
         isAsideOpen={isAsideOpen}
         toggleSiteContainer={toggleSiteContainer}
         asideSelectedOption={asideSelectedOption}
+        userRole={userRole}
       />
-      <div className='absolute h-screen w-full '>
+      <div className="absolute h-screen w-full ">
         <Section
           closeSiteContainer={closeSiteContainer}
           asideSelectedOption={asideSelectedOption}
@@ -189,7 +192,7 @@ const PanelWorker: React.FC = () => {
           transactions={transactions}
         />
       </div>
-      <div className='flex p2 bgred-200 absolute bottom-[10px] items-end right-[10px] z-[3000]'>
+      <div className="flex p2 bgred-200 absolute bottom-[10px] items-end right-[10px] z-[3000]">
         <ChatModal />
       </div>
     </main>

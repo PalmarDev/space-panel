@@ -20,10 +20,11 @@ import {
 } from "@/utils/dataInterface";
 
 interface SectionProps {
-  questionnaireData: question[];
+  questionnaireData: question[] | null;
   project: Project | null;
   customer: FilteredCustomerInfo | null;
   files: File[] | null;
+  role: string | undefined;
 }
 
 const Section: React.FC<SectionProps> = ({
@@ -31,6 +32,7 @@ const Section: React.FC<SectionProps> = ({
   project,
   customer,
   files,
+  role,
 }) => {
   useEffect(() => {
     console.log(
@@ -147,13 +149,15 @@ const Section: React.FC<SectionProps> = ({
             </div>
           </div>
         </div>
-        <div className="text-black w-full bgred-300">
+        <div className=" w-full bgred-300">
           <Questionnaire
             questionnaireData={questionnaireData}
             projectAreas={project?.description.areas}
           />
         </div>
-        <div className="text-black">project manager</div>
+        <div className="bgrose-400 w-full flex ">
+          <ProjectManager role={role} />
+        </div>
       </div>
     </section>
   );

@@ -36,6 +36,7 @@ const ProjectDevelopment: React.FC = () => {
   const sessionData = useSession();
   const { data: session } = useSession();
   const userId = session?.user?.id;
+  const userRole = session?.user?.role;
   useEffect(() => {
     console.log("1. Project Development: data - ", sessionData);
   }, [sessionData]);
@@ -61,12 +62,10 @@ const ProjectDevelopment: React.FC = () => {
   }, [user]);
 
   const [userName, setUserName] = useState<string>("");
-  const [userRole, setUserRole] = useState<string>("");
 
   useEffect(() => {
     if (user) {
       setUserName(user.name + " " + user.lastname);
-      setUserRole(user.role);
     }
   }, [user]);
 
@@ -208,6 +207,7 @@ const ProjectDevelopment: React.FC = () => {
           project={projectData}
           customer={customerInfo}
           files={files}
+          role={userRole}
         />
       </div>
       <div className="fixed bottom-2 right-4">

@@ -9,6 +9,7 @@ import {
   ApiError,
   CreateCustomer,
   Customer,
+  CreateUser,
   User,
   Extra,
   Product,
@@ -24,6 +25,19 @@ import {
 } from "@/utils/dataInterface";
 
 export const apiService = {
+  createUser: async (user: CreateUser): Promise<ApiResponse<CreateUser>> => {
+    try {
+      const response = await apiClient.post(`${NEXT_URL_API}/users`, user);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al crear el usuario:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
   createCustomer: async (
     customer: CreateCustomer
   ): Promise<ApiResponse<Customer>> => {
@@ -43,6 +57,20 @@ export const apiService = {
     }
   },
 
+  getCustomers: async (): Promise<ApiResponse<Customer[]>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/customers`);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener los clientes:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+
   getCustomer: async (customerId: string): Promise<ApiResponse<Customer>> => {
     try {
       const response = await apiClient.get(
@@ -53,6 +81,19 @@ export const apiService = {
       const err = error as ApiError;
       console.log(
         "Error al obtener el cliente:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+  getUsers: async (): Promise<ApiResponse<User[]>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/users`);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener los usuarios:",
         err.response?.data || err.message
       );
       throw error;

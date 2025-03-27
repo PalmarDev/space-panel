@@ -57,6 +57,19 @@ export interface FilteredCustomerInfo {
   skype: string;
 }
 
+export interface CreateUser {
+  name: string;
+  lastname: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  phone: {
+    areaCode: string;
+    number: string;
+  };
+  role: string;
+}
+
 export interface User {
   _id: string;
   name: string;

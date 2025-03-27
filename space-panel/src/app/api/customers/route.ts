@@ -27,3 +27,24 @@ export async function POST(req: NextRequest) {
     }
   }
 }
+
+export async function GET() {
+  try {
+    const response = await axios.get(`${BACKEND_URL}/customers`);
+    return NextResponse.json(response.data);
+  } catch (error: unknown) {
+    if (error instanceof AxiosError) {
+      return NextResponse.json(
+        { error: error.response?.data || error.message },
+        { status: error.response?.status || 500 }
+      );
+    } else if (error instanceof Error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    } else {
+      return NextResponse.json(
+        { error: "An unknown error occurred" },
+        { status: 500 }
+      );
+    }
+  }
+}

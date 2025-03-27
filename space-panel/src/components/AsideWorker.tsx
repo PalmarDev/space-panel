@@ -11,6 +11,8 @@ import { FaRegCalendarDays } from "react-icons/fa6";
 import { FaUserCircle } from "react-icons/fa";
 
 import { BiSolidPurchaseTag } from "react-icons/bi";
+import { FaUserTag } from "react-icons/fa";
+import { FaUserTie } from "react-icons/fa6";
 
 import { TiArrowSortedDown } from "react-icons/ti";
 
@@ -55,6 +57,18 @@ const asideOptions: Option[] = [
     icon: <FaRegCalendarDays className="text-xl" />,
   },
   {
+    name: "Customers",
+    tag: "customers",
+    path: "/customers",
+    icon: <FaUserTag className="text-xl" />,
+  },
+  {
+    name: "Users",
+    tag: "users",
+    path: "/users",
+    icon: <FaUserTie className="text-xl" />,
+  },
+  {
     name: "Purchases",
     tag: "purchases",
     path: "/purchases",
@@ -74,21 +88,19 @@ const Aside: React.FunctionComponent<AsideProps> = ({
     sessionStorage.clear();
     window.location.href = "/";
   };
-
   const filteredOptions = asideOptions.filter(
-    (option) => option.tag !== "purchases" || userRole === "ADMIN"
+    (option) =>
+      !["purchases", "customers", "users"].includes(option.tag) ||
+      userRole === "ADMIN"
   );
   return (
     <aside
       className={` ${
         isAsideOpen ? "w-[170px]" : "w-[80px]"
-      } transitionall duration300 select-none noScrollBar  bg-black/50  z-[2000]  overflow-auto    flex   rounded-r-3xl justify-around py-6 text-white  text[#6b776d] 2`}
+      } transition-all duration-300 select-none noScrollBar  bg-black/50  z-[2000]      flex   rounded-r-3xl justify-around py-6 text-white  text[#6b776d] `}
     >
-      <div
-        id="asideOptions"
-        className="flex flex-col gap-3  w-full  bgrose-300 "
-      >
-        <div className="flex flex-col">
+      <div id="asideOptions" className="flex flex-col gap-3  w-full  ">
+        <div className="flex flex-col bgrose-300 max-h-[200px] overflow-y-auto noScrollBar">
           {filteredOptions.map((option) => (
             <div
               className={` flex  hover:bg-white/20 w-full ${
@@ -148,14 +160,16 @@ const Aside: React.FunctionComponent<AsideProps> = ({
           </div>
         </div>
       </div>
-      <div className="bgred-300 flex justify-center items-center pr-2">
+      <div
+        className="bgred-300 flex justify-center items-center pr-2"
+        onClick={() => {
+          toggleAside();
+        }}
+      >
         <div
           className={`${
             isAsideOpen ? "border-l border-l-white" : "border-r border-r-white "
           } bgblue-300  py-2 cursor-pointer`}
-          onClick={() => {
-            toggleAside();
-          }}
         >
           <TiArrowSortedDown
             className={`${isAsideOpen ? "rotate-90" : "-rotate-90"} text-3xl`}

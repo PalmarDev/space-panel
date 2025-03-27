@@ -8,10 +8,18 @@ import ProjectsWorker from "@/components/Projects/Projects";
 import { History } from "@/components/History/History";
 import MyProfile from "@/components/MyProfile/MyProfile";
 import WorkCalendar from "@/components/Work-Calendar/WorkCalendar";
+import ShowCustomers from "@/components/ShowCustomers/ShowCustomers";
+import ShowUsers from "@/components/ShowUsers/ShowUsers";
 
 import Purchases from "@/components/Purchases/Purchases";
 
-import { User, Project, Purchase, Transaction } from "@/utils/dataInterface";
+import {
+  User,
+  Customer,
+  Project,
+  Purchase,
+  Transaction,
+} from "@/utils/dataInterface";
 
 interface SectionProps {
   closeSiteContainer: () => void;
@@ -20,6 +28,8 @@ interface SectionProps {
   projects: Project[];
   purchases: Purchase[];
   transactions: Transaction[];
+  customers: Customer[];
+  users: User[];
 }
 
 const Section: React.FC<SectionProps> = ({
@@ -29,9 +39,9 @@ const Section: React.FC<SectionProps> = ({
   projects,
   purchases,
   transactions,
+  customers,
+  users,
 }) => {
-  const [activeProjects, setActiveProjects] = useState<Project[]>([]);
-
   return (
     <section
       className="w-full h-full bg-cover bg-no-repeat bg-center"
@@ -76,6 +86,15 @@ const Section: React.FC<SectionProps> = ({
                       purchases={purchases}
                       transactions={transactions}
                     />
+                  )}
+                  {asideSelectedOption === "customers" && (
+                    <ShowCustomers
+                      customers={customers}
+                      purchases={purchases}
+                    />
+                  )}
+                  {asideSelectedOption === "users" && (
+                    <ShowUsers users={users} />
                   )}
                 </div>
               </div>

@@ -14,6 +14,7 @@ import ChatModal from "@/components/ChatModal";
 
 import {
   User,
+  Customer,
   Project,
   Purchase,
   ApiResponse,
@@ -33,6 +34,10 @@ const PanelWorker: React.FC = () => {
   const [asideSelectedOption, setAsideSelectedOption] =
     useState<string>("projects");
   const [loading, setLoading] = useState<boolean>(true);
+
+  const [customers, setCustomers] = useState<Customer[]>([]);
+
+  const [users, setUsers] = useState<User[]>([]);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
@@ -119,6 +124,48 @@ const PanelWorker: React.FC = () => {
   }, [userId]);
 
   useEffect(() => {
+    if (userRole !== "ADMIN") {
+      return;
+    }
+    const fetchCustomers = async () => {
+      try {
+        const response: ApiResponse<Customer[]> =
+          await apiService.getCustomers();
+        console.log("response customers panel worker: ", response);
+        setCustomers(response);
+      } catch (err: unknown) {
+        console.error(err);
+      }
+    };
+    fetchCustomers();
+  }, [userRole]);
+
+  useEffect(() => {
+    if (userRole !== "ADMIN") {
+      console.log("usuario no es administrador");
+      return;
+    }
+    const fetchUsers = async () => {
+      try {
+        const response: ApiResponse<Customer[]> = await apiService.getUsers();
+        console.log("response users panel worker: ", response);
+        setUsers(response);
+      } catch (err: unknown) {
+        console.error(err);
+      }
+    };
+    fetchUsers();
+  }, [userRole]);
+
+  useEffect(() => {
+    if (userRole !== "ADMIN") {
+      console.log("usuario no es administrador");
+      return;
+    }
+    console.log("customers en panel worker: ", customers);
+  });
+
+  useEffect(() => {
     console.log("transactions en transactions UE: ", transactions);
   }, [transactions]);
 
@@ -190,6 +237,8 @@ const PanelWorker: React.FC = () => {
           projects={projects}
           purchases={purchases}
           transactions={transactions}
+          users={users}
+          customers={customers}
         />
       </div>
       <div className="flex p2 bgred-200 absolute bottom-[10px] items-end right-[10px] z-[3000]">

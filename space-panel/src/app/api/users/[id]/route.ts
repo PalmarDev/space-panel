@@ -8,7 +8,6 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 // GET: Obtener cliente por ID
 export async function GET(req: NextRequest) {
   try {
-    console.log("GET: Obtener cliente por ID");
     const tokenData = await getToken({
       req,
       secret: process.env.NEXTAUTH_SECRET,
@@ -17,7 +16,6 @@ export async function GET(req: NextRequest) {
 
     // Extraer ID correctamente desde la URL
     const id = req.nextUrl.pathname.split("/").pop();
-    console.log("ID:", id);
 
     if (!id) {
       return NextResponse.json(
@@ -32,7 +30,6 @@ export async function GET(req: NextRequest) {
         Authorization: `Bearer ${nodeToken}`,
       },
     });
-    console.log("Respuesta:", response.data);
 
     return NextResponse.json(response.data);
   } catch (error: unknown) {

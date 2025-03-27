@@ -50,27 +50,6 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({
     }
   }, [questionnaireData]);
 
-  useEffect(() => {
-    console.log(
-      "Project Development Componente: answersGeneral: ",
-      answersGeneral
-    );
-  }, [answersGeneral]);
-  useEffect(() => {
-    console.log(
-      "Project Development Componente: answersBackyard: ",
-      answersBackyard
-    );
-  }, [answersBackyard]);
-  useEffect(() => {
-    console.log(
-      "Project Development Componente: answersFrontyard: ",
-      answersFrontyard
-    );
-  }, [answersFrontyard]);
-  useEffect(() => {
-    console.log("Project Development Componente: answersExtra: ", answersExtra);
-  }, [answersExtra]);
   return (
     <div
       id="questionnaire"

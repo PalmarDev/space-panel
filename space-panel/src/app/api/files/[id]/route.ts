@@ -26,8 +26,6 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    console.log("ID del proyecto para obtener el archivo:", id);
-
     const response = await axios.get(`${BACKEND_URL}/files/${id}`, {
       headers: {
         "Content-Type": "application/json",
@@ -35,7 +33,6 @@ export async function GET(req: NextRequest) {
       },
       withCredentials: true,
     });
-    console.log("Respuesta de la API Get File by project id:", response.data);
     return NextResponse.json(response.data);
   } catch (error: unknown) {
     if (error instanceof AxiosError) {

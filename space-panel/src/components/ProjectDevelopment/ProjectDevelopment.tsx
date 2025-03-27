@@ -37,10 +37,7 @@ const ProjectDevelopment: React.FC = () => {
   const { data: session } = useSession();
   const userId = session?.user?.id;
   const userRole = session?.user?.role;
-  useEffect(() => {
-    console.log("1. Project Development: data - ", sessionData);
-  }, [sessionData]);
-  // const userId = "67cb3bbe39aa155105ab1040";
+
   useEffect(() => {
     if (userId) {
       const fetchCustomer = async () => {
@@ -55,12 +52,6 @@ const ProjectDevelopment: React.FC = () => {
     }
   }, [userId]);
 
-  useEffect(() => {
-    if (user) {
-      console.log("2. Project Development: user - ", user);
-    }
-  }, [user]);
-
   const [userName, setUserName] = useState<string>("");
 
   useEffect(() => {
@@ -70,9 +61,7 @@ const ProjectDevelopment: React.FC = () => {
   }, [user]);
 
   const projectId = searchParams?.keys().next().value ?? "";
-  useEffect(() => {
-    console.log("3. Project Development: projectId - ", projectId);
-  }, [projectId]);
+
   const [questionnaireId, setQuestionnaireId] = useState<string>("");
 
   const [projectData, setProjectData] = useState<Project | null>(null);
@@ -105,10 +94,6 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectId]);
 
   useEffect(() => {
-    console.log("4. Project Development: files - ", files);
-  }, [files]);
-
-  useEffect(() => {
     setQuestionnaireId(projectData?.questionnaire._id || "");
   }, [projectData]);
 
@@ -131,10 +116,6 @@ const ProjectDevelopment: React.FC = () => {
   }, [projectData]);
 
   useEffect(() => {
-    console.log("5. Project Development: customerData - ", customerData);
-  }, [customerData]);
-
-  useEffect(() => {
     if (customerData) {
       const info = {
         name: customerData.name,
@@ -151,10 +132,6 @@ const ProjectDevelopment: React.FC = () => {
   }, [customerData]);
 
   useEffect(() => {
-    console.log("6. Project Development: customerInfo - ", customerInfo);
-  }, [customerInfo]);
-
-  useEffect(() => {
     const fetchProject = async () => {
       try {
         const response = await apiService.getProjectById(projectId);
@@ -168,10 +145,6 @@ const ProjectDevelopment: React.FC = () => {
 
     fetchProject();
   }, [projectId]);
-
-  useEffect(() => {
-    console.log("7. Project Development: projectData - ", projectData);
-  }, [projectData]);
 
   useEffect(() => {
     const fetchQuestionnaireData = async () => {

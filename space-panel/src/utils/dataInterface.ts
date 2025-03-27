@@ -101,6 +101,7 @@ export interface SelectedExtra {
   extra: string;
   isActive: boolean;
   price: number;
+  name: string;
 }
 
 export interface Area {
@@ -153,7 +154,12 @@ export interface CreatePurchase {
 
 export interface Purchase {
   name: string;
-  customer: string;
+  customer: {
+    name: string;
+    lastname: string;
+    email: string;
+    _id: string;
+  };
   product: string;
   selectedAreas: [
     {

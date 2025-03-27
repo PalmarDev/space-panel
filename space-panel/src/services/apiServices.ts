@@ -416,7 +416,6 @@ export const apiService = {
   getProjects: async (): Promise<ApiResponse<Project[]>> => {
     try {
       const response = await apiClient.get(`${NEXT_URL_API}/projects`); // Cambia la URL si es necesario
-      console.log("respuesta de la apiService: ", response);
       return response.data;
     } catch (error: unknown) {
       const err = error as ApiError;
@@ -505,7 +504,6 @@ export const apiService = {
       const response = await apiClient.get(
         `${NEXT_URL_API}/files/${projectId}`
       );
-      console.log("respuesta de la apiService files by project id: ", response);
       return response.data;
     } catch (error: unknown) {
       const err = error as ApiError;

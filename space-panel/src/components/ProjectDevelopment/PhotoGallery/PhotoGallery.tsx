@@ -21,9 +21,6 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
   setSelectedPicture,
   filesByCategory,
 }) => {
-  useEffect(() => {
-    console.log("files en PhotoGallery: ", files);
-  }, [files]);
   return (
     <div id="media" className="bg-[#858e5b] rounded-lg w-full p-4">
       <div className="flex flex-col p-2 text-white">

@@ -7,7 +7,6 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    console.log("body: ", body);
     const response = await axios.post(`${BACKEND_URL}/users`, body, {
       headers: { "Content-Type": "application/json" },
     });

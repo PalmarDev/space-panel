@@ -34,9 +34,6 @@ import { Spinner } from "@heroui/react";
 const AddUser: React.FC = () => {
   const [areaCode, setAreaCode] = useState<string>("+1");
   const [selectedRole, setSelectedRole] = useState<string>("");
-  useEffect(() => {
-    console.log("selectedRole", selectedRole);
-  }, [selectedRole]);
 
   const [isLoadingUser, setIsLoadingUser] = useState(false);
   const [errorMessages, setErrorMessages] = useState({
@@ -451,7 +448,7 @@ const AddUser: React.FC = () => {
     <div className="flex flex-col">
       <div className="flex bgred-300">
         <button
-          className="flex bg-blue-600 hover:bg-blue-900 text-white rounded-lg gap-1 items-center p-2"
+          className="flex bg-[#858e5b] hover:bg-[#6a724a] text-white rounded-lg gap-1 items-center p-2"
           onClick={onOpen}
         >
           <TiUserAdd className="text-xl " />

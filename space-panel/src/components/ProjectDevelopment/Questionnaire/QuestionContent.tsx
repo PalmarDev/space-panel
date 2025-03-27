@@ -9,9 +9,6 @@ interface QuestionContentProps {
 }
 
 const QuestionContent: React.FC<QuestionContentProps> = ({ question }) => {
-  // useEffect(() => {
-  //   console.log("question en QuestionContent: ", question);
-  // }, [question]);
   return (
     <div className="flex flex-col">
       <div className="flex gap-1">

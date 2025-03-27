@@ -19,13 +19,6 @@ const Navbar: React.FC<NavbarProps> = ({
   role,
   geolocation,
 }) => {
-  // useEffect(() => {
-  //   console.log("NavBar userEmail: ", userEmail);
-  //   console.log("NavBar userName: ", userName);
-  //   console.log("NavBar role: ", role);
-  //   console.log("NavBar geolocation: ", geolocation);
-  // }, [userEmail, userName, role, geolocation]);
-
   const [userRole, setUserRole] = useState<string>("");
 
   useEffect(() => {
@@ -82,7 +75,6 @@ const Navbar: React.FC<NavbarProps> = ({
 
         // Verificamos si la respuesta tiene la propiedad 'address'
         if (data?.address) {
-          // console.log("data.address: ", data.address);
           const { country, state } = data.address;
           const formattedLocation = `${country}, ${state}`;
           setCurrentLocation(formattedLocation);

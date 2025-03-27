@@ -45,10 +45,6 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
     "All Projects"
   );
 
-  // useEffect(() => {
-  //   console.log("projects in History: ", projects);
-  // }, [projects]);
-
   const handleProjectDevelopment = (projectId: string) => {
     window.open(`/project-development?${projectId}`, "_blank");
   };

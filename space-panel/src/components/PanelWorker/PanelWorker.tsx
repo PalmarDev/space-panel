@@ -85,10 +85,6 @@ const PanelWorker: React.FC = () => {
     fetchProjects();
   }, [userId]);
 
-  // useEffect(() => {
-  //   console.log("projects en projects UE: ", projects);
-  // }, [projects]);
-
   const [purchases, setPurchases] = useState<Purchase[]>([]);
 
   useEffect(() => {
@@ -103,10 +99,6 @@ const PanelWorker: React.FC = () => {
     };
     fetchPurchases();
   }, [userId]);
-
-  useEffect(() => {
-    console.log("purchases en purchases UE: ", purchases);
-  }, [purchases]);
 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
@@ -131,7 +123,6 @@ const PanelWorker: React.FC = () => {
       try {
         const response: ApiResponse<Customer[]> =
           await apiService.getCustomers();
-        console.log("response customers panel worker: ", response);
         setCustomers(response);
       } catch (err: unknown) {
         console.error(err);
@@ -144,30 +135,18 @@ const PanelWorker: React.FC = () => {
     if (userRole !== "ADMIN") {
       console.log("usuario no es administrador");
       return;
+    } else if (userRole === "ADMIN") {
+      const fetchUsers = async () => {
+        try {
+          const response: ApiResponse<Customer[]> = await apiService.getUsers();
+          setUsers(response);
+        } catch (err: unknown) {
+          console.error(err);
+        }
+      };
+      fetchUsers();
     }
-    const fetchUsers = async () => {
-      try {
-        const response: ApiResponse<Customer[]> = await apiService.getUsers();
-        console.log("response users panel worker: ", response);
-        setUsers(response);
-      } catch (err: unknown) {
-        console.error(err);
-      }
-    };
-    fetchUsers();
   }, [userRole]);
-
-  useEffect(() => {
-    if (userRole !== "ADMIN") {
-      console.log("usuario no es administrador");
-      return;
-    }
-    console.log("customers en panel worker: ", customers);
-  });
-
-  useEffect(() => {
-    console.log("transactions en transactions UE: ", transactions);
-  }, [transactions]);
 
   const toggleAside = () => {
     setIsAsideOpen((prev) => !prev);

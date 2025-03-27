@@ -34,21 +34,6 @@ const Section: React.FC<SectionProps> = ({
   files,
   role,
 }) => {
-  useEffect(() => {
-    console.log(
-      "Project Development Componente: project en project development: ",
-      project
-    );
-  }, [project]);
-
-  useEffect(() => {
-    console.log("Project Development Componente: customerInfo ", customer);
-  }, [customer]);
-
-  useEffect(() => {
-    console.log("Project Development Componente: files: ", files);
-  }, [files]);
-
   const [filesByCategory, setFilesByCategory] = useState({
     rawArea: [] as File[],
     sketches: [] as File[],
@@ -63,10 +48,6 @@ const Section: React.FC<SectionProps> = ({
       setFilesByCategory({ rawArea, sketches, extras });
     }
   }, [files]);
-
-  useEffect(() => {
-    console.log("filesByCategory en project development: ", filesByCategory);
-  }, [filesByCategory]);
 
   const [selectedPicture, setSelectedPicture] = useState<File | null>(null);
 

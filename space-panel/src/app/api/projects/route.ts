@@ -8,14 +8,14 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 export async function POST(req: NextRequest) {
   try {
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-    const nodeToken = token?.token;
+    const nodeToken = token?.nodeToken;
 
-    // if (!nodeToken) {
-    //   return NextResponse.json(
-    //     { error: "Unauthorized: No token provided" },
-    //     { status: 401 }
-    //   );
-    // }
+    if (!nodeToken) {
+      return NextResponse.json(
+        { error: "Unauthorized: No token provided" },
+        { status: 401 },
+      );
+    }
 
     const body = await req.json();
     const response = await axios.post(`${BACKEND_URL}/projects`, body, {
@@ -30,15 +30,12 @@ export async function POST(req: NextRequest) {
     if (error instanceof AxiosError) {
       return NextResponse.json(
         { error: error.response?.data || error.message },
-        { status: error.response?.status || 500 }
+        { status: error.response?.status || 500 },
       );
     } else if (error instanceof Error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     } else {
-      return NextResponse.json(
-        { error: "An unknown error occurred" },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: "An unknown error occurred" }, { status: 500 });
     }
   }
 }
@@ -46,14 +43,14 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   try {
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-    const nodeToken = token?.token;
+    const nodeToken = token?.nodeToken;
 
-    // if (!nodeToken) {
-    //   return NextResponse.json(
-    //     { error: "Unauthorized: No token provided" },
-    //     { status: 401 }
-    //   );
-    // }
+    if (!nodeToken) {
+      return NextResponse.json(
+        { error: "Unauthorized: No token provided" },
+        { status: 401 },
+      );
+    }
 
     const response = await axios.get(`${BACKEND_URL}/projects`, {
       headers: {
@@ -67,15 +64,12 @@ export async function GET(req: NextRequest) {
     if (error instanceof AxiosError) {
       return NextResponse.json(
         { error: error.response?.data || error.message },
-        { status: error.response?.status || 500 }
+        { status: error.response?.status || 500 },
       );
     } else if (error instanceof Error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     } else {
-      return NextResponse.json(
-        { error: "An unknown error occurred" },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: "An unknown error occurred" }, { status: 500 });
     }
   }
 }

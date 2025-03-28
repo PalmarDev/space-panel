@@ -4,6 +4,8 @@ import { getSession } from "next-auth/react";
 // Lista de endpoints protegidos
 const protectedEndpoints = [
   "/purchases",
+  "/customers",
+  "/users",
   "/transaction",
   "/questionnaires",
   "/questions",

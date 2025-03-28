@@ -17,7 +17,7 @@ declare module "next-auth" {
 declare module "next-auth/jwt" {
   interface JWT {
     userId?: string;
-    token?: string;
+    nodeToken?: string;
     sessionId?: string;
     role?: string;
   }
@@ -50,6 +50,7 @@ export const authOptions: NextAuthOptions = {
 
           if (response.data?.message === "Authentication successful") {
             const { session } = response.data;
+            console.log("session", session);
 
             // Devolver un objeto de usuario con las propiedades personalizadas
             return {
@@ -84,7 +85,7 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.userId = user.id;
-        token.token = user.token;
+        token.nodeToken = user.token; // Ahora nodeToken es reconocido como string
         token.sessionId = user.sessionId;
         token.role = user.role;
       }
@@ -92,14 +93,15 @@ export const authOptions: NextAuthOptions = {
     },
     async session({ session, token }) {
       session.user = {
-        id: token.userId!,
-        token: token.token!,
-        sessionId: token.sessionId!,
-        role: token.role!,
+        id: token.userId ?? "",
+        token: token.nodeToken ?? "", // Se usará nodeToken aquí
+        sessionId: token.sessionId ?? "",
+        role: token.role ?? "",
       };
       return session;
     },
   },
+
   cookies: {
     sessionToken: {
       name: "next-auth.session-token",

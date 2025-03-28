@@ -9,7 +9,7 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 export async function GET(req: NextRequest) {
   try {
     const tokenData = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-    const nodeToken = tokenData?.token;
+    const nodeToken = tokenData?.nodeToken;
 
     // Extraer ID correctamente desde la URL
     const id = req.nextUrl.pathname.split("/").pop();
@@ -47,7 +47,7 @@ export async function GET(req: NextRequest) {
 export async function PATCH(req: NextRequest) {
   try {
     const tokenData = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-    const nodeToken = tokenData?.token;
+    const nodeToken = tokenData?.nodeToken;
 
     // Extraer ID correctamente desde la URL
     const id = req.nextUrl.pathname.split("/").pop();

@@ -83,9 +83,9 @@ const ProjectsWorker: React.FC<ProjectsWorkerProps> = ({ projects }) => {
                           ))}
                       </div>
                     </div>
-                    <div className="flex w-full h-full  justify-center items-center">
-                      {project.team.length > 0
-                        ? "Assigned to: "
+                    <div className="flex w-full h-full  justify-center items-center overflow-x-auto noScrollBar">
+                      {project.team.pm !== null
+                        ? project.team.pm.name + " " + project.team.pm.lastname
                         : "Not assigned yet"}
                     </div>
                   </div>

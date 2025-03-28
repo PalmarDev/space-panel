@@ -260,7 +260,11 @@ export interface Project {
     createdAt: Date;
     updatedAt: Date;
   };
-  team: string[];
+  team: {
+    pm: string;
+    ds: string;
+    qa: string;
+  };
   isActive: boolean;
   softDelete: boolean;
   deletedAt?: Date;
@@ -338,7 +342,11 @@ export interface GetProjectsByPurchasesId {
     createdAt: Date;
     updatedAt: Date;
   };
-  team: string[];
+  team: {
+    pm: string;
+    ds: string;
+    qa: string;
+  };
   isActive: boolean;
   softDelete: boolean;
   deletedAt?: Date;
@@ -368,4 +376,15 @@ export interface File {
   softDelete: boolean;
   updatedAt: Date;
   category: string;
+}
+
+export interface UserInfoByRole {
+  _id: string;
+  name: string;
+  lastname: string;
+  email: string;
+  phone: {
+    areaCode: string;
+    number: string;
+  };
 }

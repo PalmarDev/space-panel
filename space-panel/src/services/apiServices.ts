@@ -11,6 +11,7 @@ import {
   Customer,
   CreateUser,
   User,
+  UserInfoByRole,
   Extra,
   Product,
   CreatePurchase,
@@ -33,6 +34,49 @@ export const apiService = {
       const err = error as ApiError;
       console.log(
         "Error al crear el usuario:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+  getUsers: async (): Promise<ApiResponse<User[]>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/users`);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener los usuarios:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+  getUser: async (userId: string): Promise<ApiResponse<User>> => {
+    try {
+      const response = await apiClient.get(`${NEXT_URL_API}/users/${userId}`);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener el usuario:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+  getUsersByRole: async (
+    role: string
+  ): Promise<ApiResponse<UserInfoByRole[]>> => {
+    try {
+      const response = await apiClient.get(
+        `${NEXT_URL_API}/users/role/${role}`
+      );
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al obtener los diseñadores:",
         err.response?.data || err.message
       );
       throw error;
@@ -81,32 +125,6 @@ export const apiService = {
       const err = error as ApiError;
       console.log(
         "Error al obtener el cliente:",
-        err.response?.data || err.message
-      );
-      throw error;
-    }
-  },
-  getUsers: async (): Promise<ApiResponse<User[]>> => {
-    try {
-      const response = await apiClient.get(`${NEXT_URL_API}/users`);
-      return response.data;
-    } catch (error: unknown) {
-      const err = error as ApiError;
-      console.log(
-        "Error al obtener los usuarios:",
-        err.response?.data || err.message
-      );
-      throw error;
-    }
-  },
-  getUser: async (userId: string): Promise<ApiResponse<User>> => {
-    try {
-      const response = await apiClient.get(`${NEXT_URL_API}/users/${userId}`);
-      return response.data;
-    } catch (error: unknown) {
-      const err = error as ApiError;
-      console.log(
-        "Error al obtener el usuario:",
         err.response?.data || err.message
       );
       throw error;
@@ -509,6 +527,21 @@ export const apiService = {
       const err = error as ApiError;
       console.log(
         "Error al obtener archivos:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
+  assignDesignerToProject: async (designerId: string) => {
+    try {
+      const response = await apiClient.patch(
+        `${NEXT_URL_API}/projects/team/${designerId}`
+      );
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log(
+        "Error al asignar el diseñador al proyecto:",
         err.response?.data || err.message
       );
       throw error;

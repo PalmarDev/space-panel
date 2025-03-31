@@ -8,15 +8,17 @@ import Swal from "sweetalert2";
 
 interface PanelPMProps {
   role: string;
+  projectId: string | undefined;
 }
 
 type Designer = {
   name: string;
+  lastname: string;
   email: string;
   _id: string;
 };
 
-const PanelPM: React.FC<PanelPMProps> = ({ role }) => {
+const PanelPM: React.FC<PanelPMProps> = ({ role, projectId }) => {
   const [designers, setDesigners] = useState<Designer[]>([]);
   const [selectedDesigner, setSelectedDesigner] = useState<Designer | null>(
     null
@@ -46,9 +48,12 @@ const PanelPM: React.FC<PanelPMProps> = ({ role }) => {
   };
 
   const handleSubmitDesigner = async () => {
-    if (selectedDesigner) {
+    if (selectedDesigner && projectId) {
+      console.log("Project ID:", projectId);
+      console.log("Selected Designer:", selectedDesigner);
       try {
         const response = await apiService.assignDesignerToProject(
+          projectId,
           selectedDesigner._id
         );
         console.log("Response:", response);
@@ -91,12 +96,19 @@ const PanelPM: React.FC<PanelPMProps> = ({ role }) => {
             </div>
             <div className="bgrose-300  place-self-center w-full p-4 border rounded-md border-[#d7d7d7] flex flex-col gap-4">
               {role === "PM" ? (
-                <textarea
-                  className="w-full bg-white text-black p-4"
-                  placeholder="Add Project Manager notes here..."
-                  name=""
-                  id=""
-                ></textarea>
+                <div className="flex flex-col gap-2">
+                  <textarea
+                    className="w-full bg-white text-black p-4"
+                    placeholder="Add Project Manager notes here..."
+                    name=""
+                    id=""
+                  ></textarea>
+                  <div className="flex justify-end">
+                    <button className="px-4 py-2 rounded-md bg-[#848d5a]">
+                      Save Note
+                    </button>
+                  </div>
+                </div>
               ) : (
                 <div className="bg-white border-black border p-4 rounded-lg min-h-[50px]"></div>
               )}
@@ -120,7 +132,7 @@ const PanelPM: React.FC<PanelPMProps> = ({ role }) => {
                     className="px-4 py-2 rounded-md bg-[#848d5a]"
                     onClick={handleSubmitDesigner}
                   >
-                    Submit
+                    Assign Designer
                   </button>
                 </div>
               )}

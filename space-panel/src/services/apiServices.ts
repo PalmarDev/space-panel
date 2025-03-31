@@ -532,18 +532,16 @@ export const apiService = {
       throw error;
     }
   },
-  assignDesignerToProject: async (designerId: string) => {
+  assignDesignerToProject: async (projectId: string, designerId: string) => {
     try {
       const response = await apiClient.patch(
-        `${NEXT_URL_API}/projects/team/${designerId}`
+        `${NEXT_URL_API}/projects/team/${projectId}`,
+        { designerId }
       );
       return response.data;
     } catch (error: unknown) {
       const err = error as ApiError;
-      console.log(
-        "Error al asignar el diseñador al proyecto:",
-        err.response?.data || err.message
-      );
+      console.log("Error al asignar el diseñador al proyecto:", err);
       throw error;
     }
   },

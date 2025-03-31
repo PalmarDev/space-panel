@@ -6,13 +6,16 @@ import PanelDS from "./PanelDS";
 import PanelQA from "./PanelQA";
 
 interface ProjectManagerProps {
-  role: string;
+  role: string | undefined;
+  projectId: string | undefined;
 }
 
-const ProjectManager: React.FC<ProjectManagerProps> = ({ role }) => {
+const ProjectManager: React.FC<ProjectManagerProps> = ({ role, projectId }) => {
   return (
     <div className="flex flex-col w-full">
-      {(role === "PM" || role === "ADMIN") && <PanelPM role={role} />}
+      {(role === "PM" || role === "ADMIN") && (
+        <PanelPM role={role} projectId={projectId} />
+      )}
       {(role === "DS" || role === "ADMIN") && <PanelDS role={role} />}
       {(role === "QA" || role === "ADMIN") && <PanelQA role={role} />}
     </div>

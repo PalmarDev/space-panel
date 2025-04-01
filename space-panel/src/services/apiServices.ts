@@ -496,6 +496,20 @@ export const apiService = {
     }
   },
 
+  // getProjectDevelopmentByProjectId: async (
+  //   projectId: string
+  // ): Promise<ApiResponse<ProjectDevelopment>> => (
+  //   try {
+  //     const response = await apiClient.get(
+  //       `${NEXT_URL_API}/projects/purchase/${purchaseId}`
+  //     );
+  //     return response.data as GetProjectsByPurchasesId; // Asegura que TS entienda el tipo
+  //   } catch (error) {
+  //     throw error;
+  //   }
+
+  // ),
+
   createQuestion: async (
     question: question
   ): Promise<ApiResponse<question>> => {

@@ -137,7 +137,7 @@ const Section: React.FC<SectionProps> = ({
           />
         </div>
         <div className="bgrose-400 w-full flex ">
-          <ProjectManager role={role} projectId={project?._id} />
+          <ProjectManager role={role} project={project} />
         </div>
       </div>
     </section>

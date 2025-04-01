@@ -2,13 +2,15 @@
 
 import React, { useEffect, useState } from "react";
 
+import { Project } from "@/utils/dataInterface";
+
 import { apiService } from "@/services/apiServices";
 
 import Swal from "sweetalert2";
 
 interface PanelPMProps {
   role: string;
-  projectId: string | undefined;
+  project: Project | null;
 }
 
 type Designer = {
@@ -16,13 +18,27 @@ type Designer = {
   lastname: string;
   email: string;
   _id: string;
+  phone: {
+    areaCode: string;
+    number: string;
+  };
 };
 
-const PanelPM: React.FC<PanelPMProps> = ({ role, projectId }) => {
+const PanelPM: React.FC<PanelPMProps> = ({ role, project }) => {
   const [designers, setDesigners] = useState<Designer[]>([]);
   const [selectedDesigner, setSelectedDesigner] = useState<Designer | null>(
     null
   );
+
+  const [isDesignerSelected, setIsDesignerSelected] = useState(false);
+
+  useEffect(() => {
+    if (project && project.team.ds !== null) {
+      console.log("Designer already exists in projecT: ", project.team.ds);
+      // setSelectedDesigner(project.team.ds);
+      setIsDesignerSelected(true);
+    }
+  }, [project]);
 
   useEffect(() => {
     const fetchDesigners = async () => {
@@ -82,6 +98,8 @@ const PanelPM: React.FC<PanelPMProps> = ({ role, projectId }) => {
     }
   };
 
+  const handleSavePMNote = async () => {};
+
   return (
     <div className="flex flex-col w-full">
       {(role === "PM" || role === "ADMIN") && (
@@ -117,7 +135,7 @@ const PanelPM: React.FC<PanelPMProps> = ({ role, projectId }) => {
                   <select
                     className="cursor-pointer bg-gray-600 px-4 py-2 rounded-md"
                     onChange={handleSelectDesigner}
-                    value={selectedDesigner?._id || ""}
+                    value={selectedDesigner?._id}
                   >
                     <option value="" disabled>
                       Selecciona un diseñador
@@ -128,12 +146,14 @@ const PanelPM: React.FC<PanelPMProps> = ({ role, projectId }) => {
                       </option>
                     ))}
                   </select>
-                  <button
-                    className="px-4 py-2 rounded-md bg-[#848d5a]"
-                    onClick={handleSubmitDesigner}
-                  >
-                    Assign Designer
-                  </button>
+                  {!isDesignerSelected && (
+                    <button
+                      className="px-4 py-2 rounded-md bg-[#848d5a]"
+                      onClick={handleSubmitDesigner}
+                    >
+                      Assign Designer
+                    </button>
+                  )}
                 </div>
               )}
             </div>

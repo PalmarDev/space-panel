@@ -28,6 +28,7 @@ import {
 import ChatModal from "@/components/ChatModal";
 
 import { apiService } from "@/services/apiServices";
+import { use } from "framer-motion/m";
 
 const ProjectDevelopment: React.FC = () => {
   const { geolocation, fetchGeolocation } = useGeolocation();
@@ -114,6 +115,8 @@ const ProjectDevelopment: React.FC = () => {
 
     fetchCustomerById();
   }, [projectData]);
+
+  useEffect(() => {}, [projectData]);
 
   useEffect(() => {
     if (customerData) {

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { MdOutlineMoreHoriz } from "react-icons/md";
 
 import { File } from "@/utils/dataInterface";
 
@@ -77,6 +78,9 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
                   <div className="w-full h-full bg-[#d7d7d7]"></div>
                 )}
               </div>
+              <div className="place-self-start cursor-pointer">
+                <MdOutlineMoreHoriz />
+              </div>
             </div>
             <div className="flex flex-col w-[30%] h-full bgrose-500 p-2  rounded-md">
               <div className="flex">Sketches:</div>
@@ -92,6 +96,9 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
                   <div className="w-full h-full bg-[#d7d7d7]"></div>
                 )}
               </div>
+              <div className="place-self-start cursor-pointer">
+                <MdOutlineMoreHoriz />
+              </div>
             </div>
             <div className="flex flex-col w-[30%] h-full bgrose-500 p-2  rounded-md">
               <div className="flex">Extras:</div>
@@ -106,6 +113,9 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
                 ) : (
                   <div className="w-full h-full bg-[#d7d7d7]"></div>
                 )}
+              </div>
+              <div className="place-self-start cursor-pointer">
+                <MdOutlineMoreHoriz />
               </div>
             </div>
           </div>

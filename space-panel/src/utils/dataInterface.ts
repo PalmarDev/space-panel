@@ -388,3 +388,26 @@ export interface UserInfoByRole {
     number: string;
   };
 }
+
+export interface Development {
+  createdAt?: Date;
+  dataPm?: { description?: string; userId?: string; _id?: string }[];
+  dataDs?: {
+    description?: string;
+    userId?: string;
+    _id?: string;
+    files?: string[];
+  }[];
+  dataQa?: { description?: string; userId?: string; _id?: string }[];
+  deliveryDate?: [];
+  description?: string;
+  finalDesign?: [];
+  isActive?: boolean;
+  name?: string;
+  project?: string;
+  projectDelivery?: [];
+  revision?: [];
+  softDelete?: boolean;
+  updatedAt?: Date;
+  _id?: string;
+}

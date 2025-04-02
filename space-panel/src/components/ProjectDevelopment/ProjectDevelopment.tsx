@@ -28,13 +28,11 @@ import {
 import ChatModal from "@/components/ChatModal";
 
 import { apiService } from "@/services/apiServices";
-import { use } from "framer-motion/m";
 
 const ProjectDevelopment: React.FC = () => {
   const { geolocation, fetchGeolocation } = useGeolocation();
   const searchParams = useSearchParams();
   const [user, setUser] = useState<User | null>(null); // usuario inicializado como `null`
-  const sessionData = useSession();
   const { data: session } = useSession();
   const userId = session?.user?.id;
   const userRole = session?.user?.role;
@@ -116,8 +114,6 @@ const ProjectDevelopment: React.FC = () => {
     fetchCustomerById();
   }, [projectData]);
 
-  useEffect(() => {}, [projectData]);
-
   useEffect(() => {
     if (customerData) {
       const info = {
@@ -184,6 +180,7 @@ const ProjectDevelopment: React.FC = () => {
           customer={customerInfo}
           files={files}
           role={userRole}
+          userId={userId}
         />
       </div>
       <div className="fixed bottom-2 right-4">

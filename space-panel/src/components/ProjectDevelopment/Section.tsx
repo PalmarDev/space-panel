@@ -25,6 +25,7 @@ interface SectionProps {
   customer: FilteredCustomerInfo | null;
   files: File[] | null;
   role: string | undefined;
+  userId: string | undefined;
 }
 
 const Section: React.FC<SectionProps> = ({
@@ -33,6 +34,7 @@ const Section: React.FC<SectionProps> = ({
   customer,
   files,
   role,
+  userId,
 }) => {
   const [filesByCategory, setFilesByCategory] = useState({
     rawArea: [] as File[],
@@ -137,7 +139,7 @@ const Section: React.FC<SectionProps> = ({
           />
         </div>
         <div className="bgrose-400 w-full flex ">
-          <ProjectManager role={role} project={project} />
+          <ProjectManager role={role} project={project} userId={userId} />
         </div>
       </div>
     </section>

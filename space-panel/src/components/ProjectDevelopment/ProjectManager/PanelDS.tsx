@@ -1,14 +1,83 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 import { Image } from "@heroui/image";
 
+import { Development, Project } from "@/utils/dataInterface";
+
+import { validateTextWithNumbersSpaces } from "@/utils/validation";
+
+import { apiService } from "@/services/apiServices";
+
+import Swal from "sweetalert2";
+
 interface PanelDSProps {
   role: string;
+  project: Project | null;
+  userId: string | undefined;
+  development: Development | null;
 }
 
-const PanelDS: React.FC<PanelDSProps> = ({ role }) => {
+const PanelDS: React.FC<PanelDSProps> = ({
+  role,
+  project,
+  userId,
+  development,
+}) => {
+  const [dsNote, setDsNote] = useState<string | null>(null);
+  useEffect(() => {
+    if (development && development.dataDs && development.dataDs.length > 0) {
+      console.log("Ds note:", development.dataDs[0].description);
+      setDsNote(development.dataDs[0].description);
+    }
+  }, [development]);
+  const handleSaveDSNote = async () => {
+    if (dsNote && project) {
+      const projectId: string = project._id;
+      const noteToSave: Development = {
+        dataDs: [
+          {
+            description: dsNote,
+            userId: userId,
+          },
+        ],
+      };
+      console.log("Note to save:", noteToSave);
+      if (validateTextWithNumbersSpaces(dsNote)) {
+        try {
+          const response = await apiService.updateDevelopmentByProjectId(
+            projectId,
+            noteToSave
+          );
+          if (response) {
+            console.log("Response:", response);
+            Swal.fire({
+              icon: "success",
+              title: "Note saved successfully",
+              showConfirmButton: false,
+              timer: 1500,
+            });
+          }
+        } catch (error) {
+          console.error("Error saving note:", error);
+          Swal.fire({
+            icon: "error",
+            title: "Error saving note",
+            showConfirmButton: false,
+            timer: 1500,
+          });
+        }
+      } else {
+        Swal.fire({
+          icon: "error",
+          title:
+            "Please enter a note with valid characters, numbers, letters and only . is available as special character",
+          showConfirmButton: true,
+        });
+      }
+    }
+  };
   return (
     <div>
       {(role === "DS" || role === "ADMIN") && (
@@ -84,12 +153,24 @@ const PanelDS: React.FC<PanelDSProps> = ({ role }) => {
                 </div>
               </div>
               {role === "DS" ? (
-                <textarea
-                  className="w-full bg-white text-black p-4"
-                  placeholder="Add Designer notes here..."
-                  name=""
-                  id=""
-                ></textarea>
+                <div className="flex flex-col gap-2">
+                  <textarea
+                    className="w-full bg-white text-black p-4"
+                    placeholder="Add Designer notes here..."
+                    name=""
+                    id=""
+                    value={dsNote ? dsNote : ""}
+                    onChange={(e) => setDsNote(e.target.value)}
+                  ></textarea>
+                  <div className="place-self-end">
+                    <button
+                      className="px-4 py-2 rounded-md bg-[#848d5a]"
+                      onClick={handleSaveDSNote}
+                    >
+                      Save Note
+                    </button>
+                  </div>
+                </div>
               ) : (
                 <div className="bg-white border-black border p-4 rounded-lg min-h-[50px]"></div>
               )}
@@ -158,7 +239,9 @@ const PanelDS: React.FC<PanelDSProps> = ({ role }) => {
                 </div>
               </div>
 
-              <div className="bg-white border-black border p-4 rounded-lg min-h-[50px]"></div>
+              <div className="bg-white border-black border p-4 rounded-lg min-h-[50px] text-black">
+                {dsNote ? dsNote : ""}
+              </div>
             </div>
           </div>
         </div>

@@ -23,6 +23,7 @@ import {
   createProject,
   GetProjectsByPurchasesId,
   question,
+  Development,
 } from "@/utils/dataInterface";
 
 export const apiService = {
@@ -482,6 +483,30 @@ export const apiService = {
       throw error;
     }
   },
+  getProjectsByTeam: async (
+    role: string,
+    userId: string
+  ): Promise<ApiResponse<Project[]>> => {
+    try {
+      const rolePaths: Record<string, string> = {
+        PM: `${NEXT_URL_API}/projects/team/${userId}/null/null`,
+        DS: `${NEXT_URL_API}/projects/team/null/${userId}/null`,
+        QA: `${NEXT_URL_API}/projects/team/null/null/${userId}`,
+      };
+
+      if (!rolePaths[role]) throw new Error("Rol no válido");
+
+      const response = await apiClient.get(rolePaths[role]);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.error(
+        "Error al obtener proyectos:",
+        err.response?.data || err.message
+      );
+      throw error;
+    }
+  },
 
   getProjectByPurchasesId: async (
     purchaseId: string
@@ -495,20 +520,35 @@ export const apiService = {
       throw error;
     }
   },
+  getDevelopmentByProjectId: async (
+    projectId: string
+  ): Promise<{ development: Development; message: string }> => {
+    try {
+      const response = await apiClient.get(
+        `${NEXT_URL_API}/developments/project/${projectId}`
+      );
+      return response.data;
+    } catch (error) {
+      throw error;
+    }
+  },
 
-  // getProjectDevelopmentByProjectId: async (
-  //   projectId: string
-  // ): Promise<ApiResponse<ProjectDevelopment>> => (
-  //   try {
-  //     const response = await apiClient.get(
-  //       `${NEXT_URL_API}/projects/purchase/${purchaseId}`
-  //     );
-  //     return response.data as GetProjectsByPurchasesId; // Asegura que TS entienda el tipo
-  //   } catch (error) {
-  //     throw error;
-  //   }
-
-  // ),
+  updateDevelopmentByProjectId: async (
+    projectId: string,
+    development: Development
+  ) => {
+    try {
+      const response = await apiClient.patch(
+        `${NEXT_URL_API}/developments/project/${projectId}`,
+        development
+      );
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log("Error al asignar el diseñador al proyecto:", err);
+      throw error;
+    }
+  },
 
   createQuestion: async (
     question: question

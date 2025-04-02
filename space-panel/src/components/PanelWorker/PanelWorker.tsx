@@ -76,14 +76,15 @@ const PanelWorker: React.FC = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response: ApiResponse<Project[]> = await apiService.getProjects();
+        const response: ApiResponse<Project[]> =
+          await apiService.getProjectsByTeam(userRole, userId);
         setProjects(response);
       } catch (err: unknown) {
         console.error(err);
       }
     };
     fetchProjects();
-  }, [userId]);
+  }, [userRole, userId]);
 
   const [purchases, setPurchases] = useState<Purchase[]>([]);
 

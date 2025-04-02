@@ -386,9 +386,9 @@ export const apiService = {
       throw error;
     }
   },
-  getProjectsByTeam: async (): Promise<ApiResponse<Project[]>> => {
+  getProjectsByTeam: async (userId: string): Promise<ApiResponse<Project[]>> => {
     try {
-      const response = await apiClient.get(`${NEXT_URL_API}/projects/members`);
+      const response = await apiClient.get(`${NEXT_URL_API}/projects/members/${userId}`);
       return response.data;
     } catch (error: unknown) {
       const err = error as ApiError;

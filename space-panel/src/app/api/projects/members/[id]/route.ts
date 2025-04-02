@@ -17,13 +17,20 @@ export async function GET(req: NextRequest) {
 
     // Asegurarse de usar el mismo formato para el rol (por ejemplo, mayúsculas)
     const role = token.role.toUpperCase();
-    const userId = token.userId;
+    const id = req.nextUrl.pathname.split("/").pop();
+
+    if (!id) {
+      return NextResponse.json(
+        { error: "Missing project ID in query parameters" },
+        { status: 400 },
+      );
+    }
 
     // Construir las rutas según el rol
     const rolePaths: Record<string, string> = {
-      PM: `${BACKEND_URL}/projects/members/${userId}/null/null`,
-      DS: `${BACKEND_URL}/projects/members/null/${userId}/null`,
-      QA: `${BACKEND_URL}/projects/members/null/null/${userId}`,
+      PM: `${BACKEND_URL}/projects/members/${id}/null/null`,
+      DS: `${BACKEND_URL}/projects/members/null/${id}/null`,
+      QA: `${BACKEND_URL}/projects/members/null/null/${id}`,
     };
 
     if (!rolePaths[role]) {

@@ -17,6 +17,10 @@ export async function GET(req: NextRequest) {
     }
 
     const { nodeToken, role, userId } = token;
+    const roleLower = role.toLowerCase(); // para asegurar la coincidencia con las claves
+    console.log("nodeToken", nodeToken);
+    console.log("role", role);
+    console.log("userId", userId);
 
     const rolePaths: Record<string, string> = {
       pm: `${BACKEND_URL}/projects/team/${userId}/null/null`,
@@ -24,11 +28,11 @@ export async function GET(req: NextRequest) {
       qa: `${BACKEND_URL}/projects/team/null/null/${userId}`,
     };
 
-    if (!rolePaths[role]) {
+    if (!rolePaths[roleLower]) {
       return NextResponse.json({ error: "Rol no válido" }, { status: 400 });
     }
 
-    const response = await axios.get(rolePaths[role], {
+    const response = await axios.get(rolePaths[roleLower], {
       headers: { Authorization: `Bearer ${nodeToken}` },
     });
 

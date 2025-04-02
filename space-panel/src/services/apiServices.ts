@@ -392,9 +392,9 @@ export const apiService = {
   ): Promise<ApiResponse<Project[]>> => {
     try {
       const rolePaths: Record<string, string> = {
-        pm: `${NEXT_URL_API}/projects/team/${userId}/null/null`,
-        ds: `${NEXT_URL_API}/projects/team/null/${userId}/null`,
-        qa: `${NEXT_URL_API}/projects/team/null/null/${userId}`,
+        PM: `${NEXT_URL_API}/projects/team/${userId}/null/null`,
+        DS: `${NEXT_URL_API}/projects/team/null/${userId}/null`,
+        QA: `${NEXT_URL_API}/projects/team/null/null/${userId}`,
       };
 
       if (!rolePaths[role]) throw new Error("Rol no válido");

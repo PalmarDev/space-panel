@@ -12,16 +12,16 @@ export async function GET(req: NextRequest) {
     if (!token || !token.nodeToken || !token.role || !token.userId) {
       return NextResponse.json(
         { error: "Unauthorized: No token or user data provided" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     const { nodeToken, role, userId } = token;
 
     const rolePaths: Record<string, string> = {
-      PM: `${BACKEND_URL}/projects/team/${userId}/null/null`,
-      DS: `${BACKEND_URL}/projects/team/null/${userId}/null`,
-      QA: `${BACKEND_URL}/projects/team/null/null/${userId}`,
+      pm: `${BACKEND_URL}/projects/team/${userId}/null/null`,
+      ds: `${BACKEND_URL}/projects/team/null/${userId}/null`,
+      qa: `${BACKEND_URL}/projects/team/null/null/${userId}`,
     };
 
     if (!rolePaths[role]) {
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
     console.error("Error en GET /projects/team:", error);
     return NextResponse.json(
       { error: "Error al obtener los proyectos" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -134,7 +134,6 @@ const PanelWorker: React.FC = () => {
 
   useEffect(() => {
     if (userRole !== "ADMIN") {
-      console.log("usuario no es administrador");
       return;
     } else if (userRole === "ADMIN") {
       const fetchUsers = async () => {

@@ -12,23 +12,27 @@ export async function GET(req: NextRequest) {
     if (!token || !token.nodeToken || !token.role || !token.userId) {
       return NextResponse.json(
         { error: "Unauthorized: No token or user data provided" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     const { nodeToken, role, userId } = token;
+    const roleLower = role.toLowerCase(); // para asegurar la coincidencia con las claves
+    console.log("nodeToken", nodeToken);
+    console.log("role", role);
+    console.log("userId", userId);
 
     const rolePaths: Record<string, string> = {
-      PM: `${BACKEND_URL}/projects/team/${userId}/null/null`,
-      DS: `${BACKEND_URL}/projects/team/null/${userId}/null`,
-      QA: `${BACKEND_URL}/projects/team/null/null/${userId}`,
+      pm: `${BACKEND_URL}/projects/team/${userId}/null/null`,
+      ds: `${BACKEND_URL}/projects/team/null/${userId}/null`,
+      qa: `${BACKEND_URL}/projects/team/null/null/${userId}`,
     };
 
-    if (!rolePaths[role]) {
+    if (!rolePaths[roleLower]) {
       return NextResponse.json({ error: "Rol no válido" }, { status: 400 });
     }
 
-    const response = await axios.get(rolePaths[role], {
+    const response = await axios.get(rolePaths[roleLower], {
       headers: { Authorization: `Bearer ${nodeToken}` },
     });
 
@@ -37,7 +41,7 @@ export async function GET(req: NextRequest) {
     console.error("Error en GET /projects/team:", error);
     return NextResponse.json(
       { error: "Error al obtener los proyectos" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

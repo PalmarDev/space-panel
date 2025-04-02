@@ -386,20 +386,9 @@ export const apiService = {
       throw error;
     }
   },
-  getProjectsByTeam: async (
-    role: string,
-    userId: string,
-  ): Promise<ApiResponse<Project[]>> => {
+  getProjectsByTeam: async (): Promise<ApiResponse<Project[]>> => {
     try {
-      const rolePaths: Record<string, string> = {
-        PM: `${NEXT_URL_API}/projects/team/${userId}/null/null`,
-        DS: `${NEXT_URL_API}/projects/team/null/${userId}/null`,
-        QA: `${NEXT_URL_API}/projects/team/null/null/${userId}`,
-      };
-
-      if (!rolePaths[role]) throw new Error("Rol no válido");
-
-      const response = await apiClient.get(rolePaths[role]);
+      const response = await apiClient.get(`${NEXT_URL_API}/projects/members`);
       return response.data;
     } catch (error: unknown) {
       const err = error as ApiError;

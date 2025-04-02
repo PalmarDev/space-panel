@@ -1,5 +1,4 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import axios from "axios";
 import { getToken } from "next-auth/jwt";
 
@@ -7,8 +6,8 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
 export async function GET(req: NextRequest) {
   try {
+    // Obtener y validar el token
     const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
-
     if (!token || !token.nodeToken || !token.role || !token.userId) {
       return NextResponse.json(
         { error: "Unauthorized: No token or user data provided" },
@@ -16,29 +15,29 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const { nodeToken, role, userId } = token;
-    const roleLower = role.toLowerCase(); // para asegurar la coincidencia con las claves
-    console.log("nodeToken", nodeToken);
-    console.log("role", role);
-    console.log("userId", userId);
+    // Asegurarse de usar el mismo formato para el rol (por ejemplo, mayúsculas)
+    const role = token.role.toUpperCase();
+    const userId = token.userId;
 
+    // Construir las rutas según el rol
     const rolePaths: Record<string, string> = {
-      pm: `${BACKEND_URL}/projects/team/${userId}/null/null`,
-      ds: `${BACKEND_URL}/projects/team/null/${userId}/null`,
-      qa: `${BACKEND_URL}/projects/team/null/null/${userId}`,
+      PM: `${BACKEND_URL}/projects/members/${userId}/null/null`,
+      DS: `${BACKEND_URL}/projects/members/null/${userId}/null`,
+      QA: `${BACKEND_URL}/projects/members/null/null/${userId}`,
     };
 
-    if (!rolePaths[roleLower]) {
+    if (!rolePaths[role]) {
       return NextResponse.json({ error: "Rol no válido" }, { status: 400 });
     }
 
-    const response = await axios.get(rolePaths[roleLower], {
-      headers: { Authorization: `Bearer ${nodeToken}` },
+    // Realizar la petición al backend con el token de autorización
+    const response = await axios.get(rolePaths[role], {
+      headers: { Authorization: `Bearer ${token.nodeToken}` },
     });
 
     return NextResponse.json(response.data);
   } catch (error) {
-    console.error("Error en GET /projects/team:", error);
+    console.error("Error en GET /api/projects/members:", error);
     return NextResponse.json(
       { error: "Error al obtener los proyectos" },
       { status: 500 },

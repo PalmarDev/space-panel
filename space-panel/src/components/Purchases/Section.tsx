@@ -35,7 +35,6 @@ const groupTransactionsByPurchase = (
 };
 
 const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
-  console.log("Purchases:", purchases);
   const groupedTransactions = groupTransactionsByPurchase(transactions);
   const togglePurchase = (element: string) => {
     const purchase = document.getElementById(element);

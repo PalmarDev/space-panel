@@ -42,9 +42,6 @@ const Section: React.FC<SectionProps> = ({
   customers,
   users,
 }) => {
-  useEffect(() => {
-    console.log("1. logged user info ", user);
-  }, [user]);
   return (
     <section
       className="w-full h-full bg-cover bg-no-repeat bg-center"

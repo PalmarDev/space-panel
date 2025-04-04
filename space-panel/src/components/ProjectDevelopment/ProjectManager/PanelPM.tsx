@@ -50,22 +50,16 @@ const PanelPM: React.FC<PanelPMProps> = ({
 
   useEffect(() => {
     if (project && project.team.ds !== null) {
-      console.log("Designer already exists in projecT: ", project.team.ds);
       setSelectedDesigner(project.team.ds);
       setIsDesignerSelected(true);
     }
   }, [project]);
 
   useEffect(() => {
-    console.log("isDesignerSelected:", isDesignerSelected);
-  }, [isDesignerSelected]);
-
-  useEffect(() => {
     const fetchDesigners = async () => {
       try {
         const response: ApiResponse<UserInfoByRole[]> =
           await apiService.getUsersByRole("DS");
-        console.log("Response users by role:", response);
         setDesigners(response.users ? response.users : []);
       } catch (error) {
         console.error("Error fetching designers:", error);
@@ -75,33 +69,23 @@ const PanelPM: React.FC<PanelPMProps> = ({
     fetchDesigners();
   }, []);
 
-  useEffect(() => {
-    if (development !== null) {
-      console.log("project development: ", development);
-    }
-  }, [development]);
-
   const handleSelectDesigner = (
     event: React.ChangeEvent<HTMLSelectElement>
   ) => {
     const selectedId = event.target.value;
     const designer = designers?.find((d) => d._id === selectedId);
     setDesignerToSubmit(designer || null);
-    console.log("Designer to Submit:", designer);
   };
 
   const handleSubmitDesigner = async () => {
     if (designerToSubmit && project) {
       const projectId: string = project._id;
       const designerId: string = designerToSubmit._id;
-      console.log("Project ID:", projectId);
-      console.log("Selected Designer:", selectedDesigner);
       try {
         const response = await apiService.assignDesignerToProject(
           projectId,
           designerId
         );
-        console.log("Response:", response);
         setSelectedDesigner(designerToSubmit);
         setIsDesignerSelected(true);
         Swal.fire({
@@ -140,7 +124,6 @@ const PanelPM: React.FC<PanelPMProps> = ({
           },
         ],
       };
-      console.log("Note to save:", noteToSave);
       if (validateTextWithNumbersSpaces(pmNote)) {
         try {
           const response = await apiService.updateDevelopmentByProjectId(
@@ -148,7 +131,6 @@ const PanelPM: React.FC<PanelPMProps> = ({
             noteToSave
           );
           if (response) {
-            console.log("Response:", response);
             Swal.fire({
               icon: "success",
               title: "Note saved successfully",

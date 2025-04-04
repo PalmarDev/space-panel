@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 
 import { Image } from "@heroui/image";
 
-import { Development, Project } from "@/utils/dataInterface";
+import { Development, Project, File } from "@/utils/dataInterface";
 
 import { validateTextWithNumbersSpaces } from "@/utils/validation";
 
@@ -13,22 +13,28 @@ import { apiService } from "@/services/apiServices";
 import Swal from "sweetalert2";
 
 interface PanelDSProps {
-  role: string;
+  role: string | undefined;
   project: Project | null;
   userId: string | undefined;
   development: Development | null;
+  designerFiles: File[] | null;
 }
+
+const BACK_URL = process.env.NEXT_PUBLIC_BACKEND_URL?.replace("/space", "");
 
 const PanelDS: React.FC<PanelDSProps> = ({
   role,
   project,
   userId,
   development,
+  designerFiles,
 }) => {
+  useEffect(() => {
+    console.log("archivos de diseñador:", designerFiles);
+  }, [designerFiles]);
   const [dsNote, setDsNote] = useState<string | null>(null);
   useEffect(() => {
     if (development && development.dataDs && development.dataDs.length > 0) {
-      console.log("Ds note:", development.dataDs[0].description);
       setDsNote(
         development.dataDs[0].description
           ? development.dataDs[0].description
@@ -47,7 +53,6 @@ const PanelDS: React.FC<PanelDSProps> = ({
           },
         ],
       };
-      console.log("Note to save:", noteToSave);
       if (validateTextWithNumbersSpaces(dsNote)) {
         try {
           const response = await apiService.updateDevelopmentByProjectId(
@@ -55,7 +60,6 @@ const PanelDS: React.FC<PanelDSProps> = ({
             noteToSave
           );
           if (response) {
-            console.log("Response:", response);
             Swal.fire({
               icon: "success",
               title: "Note saved successfully",
@@ -127,32 +131,49 @@ const PanelDS: React.FC<PanelDSProps> = ({
                       </div>
                     )}
                   </div>
-                  <div className="flex max-sm:w-[60%] sm:w-[80%]  bgred-300  sm:gap-6 justify-center items-center p-2">
-                    <Image
-                      className="h-full   rounded-none "
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full   rounded-none max-sm:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full   rounded-none max-md:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full   rounded-none max-lg:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full  rounded-none max-xl:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
+                  <div
+                    className={`flex max-sm:w-[60%] sm:w-[80%] bgred-300 gap-6 items-center p-2 overflow-x-auto whitespace-nowrap flex-nowrap`}
+                  >
+                    {designerFiles && designerFiles.length > 0 ? (
+                      designerFiles?.map((image, index) => (
+                        <div key={index} className="flex gap-4">
+                          <Image
+                            src={`${BACK_URL}${image.path}`}
+                            alt={`Image ${index}`}
+                            className="roundednone shadow-black shadow-sm min-w-[150px] max-w-[150px] aspect-square object-cover"
+                          />
+                        </div>
+                      ))
+                    ) : (
+                      // Placeholder si no hay imágenes subidas
+                      <>
+                        <Image
+                          className="h-full   rounded-none "
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full   rounded-none max-sm:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full   rounded-none max-md:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full   rounded-none max-lg:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full  rounded-none max-xl:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -214,31 +235,46 @@ const PanelDS: React.FC<PanelDSProps> = ({
                 <div className="flex w-full justify-center items-center h-[250px]">
                   <div className="flex max-sm:w-[40%]  sm:w-[20%] bgblue-300  justify-center items-center"></div>
                   <div className="flex max-sm:w-[60%] sm:w-[80%]  bgred-300  sm:gap-6 justify-center items-center p-2">
-                    <Image
-                      className="h-full   rounded-none "
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full   rounded-none max-sm:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full   rounded-none max-md:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full   rounded-none max-lg:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
-                    <Image
-                      className="h-full  rounded-none max-xl:hidden"
-                      src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
-                      alt=""
-                    />
+                    {designerFiles && designerFiles.length > 0 ? (
+                      designerFiles?.map((image, index) => (
+                        <div key={index} className="flex gap-4">
+                          <Image
+                            src={`${BACK_URL}${image.path}`}
+                            alt={`Image ${index}`}
+                            className="roundednone shadow-black shadow-sm min-w-[150px] max-w-[150px] aspect-square object-cover"
+                          />
+                        </div>
+                      ))
+                    ) : (
+                      // Placeholder si no hay imágenes subidas
+                      <>
+                        <Image
+                          className="h-full   rounded-none "
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full   rounded-none max-sm:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full   rounded-none max-md:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full   rounded-none max-lg:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                        <Image
+                          className="h-full  rounded-none max-xl:hidden"
+                          src="https://github.com/BPM94/SCCTMD/raw/main/questionnaire/elementos-12.png"
+                          alt=""
+                        />
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

@@ -42,7 +42,7 @@ const ProjectDevelopment: React.FC = () => {
       const fetchCustomer = async () => {
         try {
           const response: ApiResponse<User> = await apiService.getUser(userId);
-          setUser(response);
+          setUser(response as User);
         } catch (err: unknown) {
           console.error(err);
         }
@@ -82,7 +82,7 @@ const ProjectDevelopment: React.FC = () => {
       try {
         const response = await apiService.getFilesByProjectId(projectId);
         if (response) {
-          setFiles(response.files);
+          setFiles(response.files as File[]);
         }
       } catch (error) {
         console.error("Error al obtener los archivos:", error);
@@ -91,6 +91,10 @@ const ProjectDevelopment: React.FC = () => {
 
     fetchFiles();
   }, [projectId]);
+
+  useEffect(() => {
+    console.log("Files:", files);
+  }, [files]);
 
   useEffect(() => {
     setQuestionnaireId(projectData?.questionnaire._id || "");
@@ -102,7 +106,7 @@ const ProjectDevelopment: React.FC = () => {
         if (projectData?.purchase.customer) {
           const customerId = projectData?.purchase.customer;
           const response = await apiService.getCustomer(customerId);
-          if (response) {
+          if (response.data) {
             setCustomerData(response.data);
           }
         }
@@ -152,8 +156,10 @@ const ProjectDevelopment: React.FC = () => {
           const response = await apiService.getQuestionnaireById(
             questionnaireId
           );
-          if (response) {
-            setQuestionnaireData(response.questionnaire.questions);
+          if (response.questionnaire) {
+            setQuestionnaireData(
+              response.questionnaire.questions as question[]
+            );
           }
         } catch (error) {
           console.error("Error al obtener los datos del questionnaire:", error);

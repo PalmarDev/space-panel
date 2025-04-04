@@ -31,9 +31,9 @@ export async function GET(req: NextRequest) {
 
     // Construir las rutas según el rol
     const rolePaths: Record<string, string> = {
-      PM: `${BACKEND_URL}/projects/team/${id}/null/null`,
-      DS: `${BACKEND_URL}/projects/team/null/${id}/null`,
-      QA: `${BACKEND_URL}/projects/team/null/null/${id}`,
+      PM: `${BACKEND_URL}/projects/members/${id}/null/null`,
+      DS: `${BACKEND_URL}/projects/members/null/${id}/null`,
+      QA: `${BACKEND_URL}/projects/members/null/null/${id}`,
     };
 
     if (!rolePaths[role]) {

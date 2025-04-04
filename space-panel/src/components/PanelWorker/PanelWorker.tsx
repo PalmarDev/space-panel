@@ -86,10 +86,10 @@ const PanelWorker: React.FC = () => {
       };
       fetchProjects();
     } else if (userRole === "PM" || userRole === "DS" || userRole === "QA") {
+      console.log("obtener proyectos de trabajadores");
       const fetchProjects = async () => {
         try {
           if (userId) {
-            console.log("userId:", userId);
             const response: ApiResponse<Project[]> =
               await apiService.getProjectsByTeam(userId); // Asegúrate de que userId no sea undefined();
             setProjects(response.projects as Project[]);

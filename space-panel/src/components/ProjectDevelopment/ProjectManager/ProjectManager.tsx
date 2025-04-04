@@ -5,7 +5,7 @@ import PanelPM from "./PanelPM";
 import PanelDS from "./PanelDS";
 import PanelQA from "./PanelQA";
 
-import { Project, Development } from "@/utils/dataInterface";
+import { Project, Development, File } from "@/utils/dataInterface";
 
 import { apiService } from "@/services/apiServices";
 
@@ -13,12 +13,14 @@ interface ProjectManagerProps {
   role: string | undefined;
   project: Project | null;
   userId: string | undefined;
+  designerFiles: File[] | null;
 }
 
 const ProjectManager: React.FC<ProjectManagerProps> = ({
   role,
   project,
   userId,
+  designerFiles,
 }) => {
   const [development, setDevelopment] = useState<Development | null>(null);
 
@@ -29,7 +31,6 @@ const ProjectManager: React.FC<ProjectManagerProps> = ({
           const projectId = project._id;
           const response: { message: string; development: Development } =
             await apiService.getDevelopmentByProjectId(projectId);
-          console.log("Response:", response);
           if (response.message === "Development found") {
             setDevelopment(response.development);
           }
@@ -54,6 +55,7 @@ const ProjectManager: React.FC<ProjectManagerProps> = ({
         project={project}
         userId={userId}
         development={development}
+        designerFiles={designerFiles}
       />
       <PanelQA
         role={role}

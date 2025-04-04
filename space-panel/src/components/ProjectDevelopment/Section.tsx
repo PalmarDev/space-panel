@@ -36,27 +36,43 @@ const Section: React.FC<SectionProps> = ({
   role,
   userId,
 }) => {
-  const [filesByCategory, setFilesByCategory] = useState({
+  const [customerFiles, setCustomerFiles] = useState({
     rawArea: [] as File[],
     sketches: [] as File[],
     extras: [] as File[],
   });
+
+  const [designerFiles, setDesignerFiles] = useState<File[] | null>(null);
 
   useEffect(() => {
     if (files) {
       const rawArea = files.filter((file) => file.category === "rawArea");
       const sketches = files.filter((file) => file.category === "sketches");
       const extras = files.filter((file) => file.category === "extras");
-      setFilesByCategory({ rawArea, sketches, extras });
+      setCustomerFiles({ rawArea, sketches, extras });
+      const dsFiles = files?.filter((file) => file.category === "dataDs");
+      setDesignerFiles(dsFiles);
     }
   }, [files]);
 
-  const [selectedPicture, setSelectedPicture] = useState<File | null>(null);
-
   useEffect(() => {
-    if (!files) return;
-    setSelectedPicture(files[0]);
-  }, [files]);
+    const hasAnyFile =
+      customerFiles.rawArea.length > 0 ||
+      customerFiles.sketches.length > 0 ||
+      customerFiles.extras.length > 0;
+
+    if (hasAnyFile) {
+      // Selecciona el primer archivo encontrado como imagen seleccionada
+      const firstAvailableFile =
+        customerFiles.rawArea[0] ||
+        customerFiles.sketches[0] ||
+        customerFiles.extras[0];
+
+      setSelectedPicture(firstAvailableFile);
+    }
+  }, [customerFiles]);
+
+  const [selectedPicture, setSelectedPicture] = useState<File | null>(null);
 
   return (
     <section id="developmentContainer" className="bgblue-300 ">
@@ -123,10 +139,9 @@ const Section: React.FC<SectionProps> = ({
               </div>
               <div className="w-full">
                 <PhotoGallery
-                  files={files}
                   selectedPicture={selectedPicture}
                   setSelectedPicture={setSelectedPicture}
-                  filesByCategory={filesByCategory}
+                  customerFiles={customerFiles}
                 />
               </div>
             </div>
@@ -139,7 +154,12 @@ const Section: React.FC<SectionProps> = ({
           />
         </div>
         <div className="bgrose-400 w-full flex ">
-          <ProjectManager role={role} project={project} userId={userId} />
+          <ProjectManager
+            role={role}
+            project={project}
+            userId={userId}
+            designerFiles={designerFiles}
+          />
         </div>
       </div>
     </section>

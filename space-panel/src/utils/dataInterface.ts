@@ -4,6 +4,10 @@ export interface ApiResponse<T = unknown> {
   sessionUrl?: string;
   users?: UserInfoByRole[] | undefined;
   projects?: Project[] | undefined;
+  files?: File[] | null;
+  questionnaire?: {
+    questions?: question[] | null;
+  };
 }
 
 export interface ApiError {

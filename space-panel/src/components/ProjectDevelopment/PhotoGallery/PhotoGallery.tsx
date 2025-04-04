@@ -1,15 +1,14 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { MdOutlineMoreHoriz } from "react-icons/md";
 
 import { File } from "@/utils/dataInterface";
 
 interface PhotoGalleryProps {
-  files: File[] | null;
   selectedPicture: File | null;
   setSelectedPicture: React.Dispatch<React.SetStateAction<File | null>>;
-  filesByCategory: {
+  customerFiles: {
     rawArea: File[];
     sketches: File[];
     extras: File[];
@@ -17,11 +16,13 @@ interface PhotoGalleryProps {
 }
 
 const PhotoGallery: React.FC<PhotoGalleryProps> = ({
-  files,
   selectedPicture,
   setSelectedPicture,
-  filesByCategory,
+  customerFiles,
 }) => {
+  useEffect(() => {
+    console.log("archivos de Cliente:", customerFiles);
+  }, [customerFiles]);
   return (
     <div id="media" className="bg-[#858e5b] rounded-lg w-full p-4">
       <div className="flex flex-col p-2 text-white">
@@ -40,7 +41,7 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
           </p>
         </div>
       </div>
-      {files?.length === 0 ? (
+      {!customerFiles ? (
         <div className="border-1 border-[#d7d7d7] flex gap-2 p-6 max-sm:flex-col max-sm:h-[350px] h-[300px]">
           <div className=" w-full bg-[#d7d7d7] max-sm:h-full "></div>
           <div className="flex max-sm:flex-row flex-col gap-2 bgpurple-800 justify-between">
@@ -52,11 +53,11 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
       ) : (
         <div className="flex bgpurple-400 flex-col w-full h-[900px]  rounded-t-lg rounded-b-lg">
           <div className=" bg-[#d7d7d7] h-[70%] rounded-lg">
-            {files && files[0] ? (
+            {selectedPicture ? (
               <div
                 className="w-full h-full bg-cover bg-center bg-no-repeat rounded-lg"
                 style={{
-                  backgroundImage: `url(http://localhost:4000${files[0].path})`,
+                  backgroundImage: `url(http://localhost:4000${selectedPicture.path})`,
                 }}
               ></div>
             ) : (
@@ -67,11 +68,11 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
             <div className="flex flex-col w-[30%] h-full bgrose-500 p-2  rounded-md">
               <div className="flex">Raw Area:</div>
               <div className="flex w-full h-full bggreen-300  border-2 border-[#6b776d] rounded-lg">
-                {filesByCategory.rawArea.length > 0 ? (
+                {customerFiles.rawArea.length > 0 ? (
                   <div
                     className="flex h-full w-full bg-cover bg-no-repeat bg-center rounded-lg"
                     style={{
-                      backgroundImage: `url(http://localhost:4000${filesByCategory.rawArea[0].path})`,
+                      backgroundImage: `url(http://localhost:4000${customerFiles.rawArea[0].path})`,
                     }}
                   ></div>
                 ) : (
@@ -85,11 +86,11 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
             <div className="flex flex-col w-[30%] h-full bgrose-500 p-2  rounded-md">
               <div className="flex">Sketches:</div>
               <div className="flex w-full h-full bggreen-300  border-2 border-[#6b776d] rounded-lg">
-                {filesByCategory.sketches.length > 0 ? (
+                {customerFiles.sketches.length > 0 ? (
                   <div
                     className="flex h-full w-full bg-cover bg-no-repeat bg-center rounded-lg"
                     style={{
-                      backgroundImage: `url(http://localhost:4000${filesByCategory.sketches[0].path})`,
+                      backgroundImage: `url(http://localhost:4000${customerFiles.sketches[0].path})`,
                     }}
                   ></div>
                 ) : (
@@ -103,11 +104,11 @@ const PhotoGallery: React.FC<PhotoGalleryProps> = ({
             <div className="flex flex-col w-[30%] h-full bgrose-500 p-2  rounded-md">
               <div className="flex">Extras:</div>
               <div className="flex w-full h-full bggreen-300  border-2 border-[#6b776d] rounded-lg">
-                {filesByCategory.extras.length > 0 ? (
+                {customerFiles.extras.length > 0 ? (
                   <div
                     className="flex h-full w-full bg-cover bg-no-repeat bg-center rounded-lg"
                     style={{
-                      backgroundImage: `url(http://localhost:4000${filesByCategory.extras[0].path})`,
+                      backgroundImage: `url(http://localhost:4000${customerFiles.extras[0].path})`,
                     }}
                   ></div>
                 ) : (

@@ -25,7 +25,6 @@ const PanelQA: React.FC<PanelQAProps> = ({
   const [qaNote, setQaNote] = useState<string | null>(null);
   useEffect(() => {
     if (development && development.dataQa && development.dataQa.length > 0) {
-      console.log("Qa note:", development.dataQa[0].description);
       setQaNote(
         development.dataQa[0].description
           ? development.dataQa[0].description
@@ -44,7 +43,6 @@ const PanelQA: React.FC<PanelQAProps> = ({
           },
         ],
       };
-      console.log("Note to save:", noteToSave);
       if (validateTextWithNumbersSpaces(qaNote)) {
         try {
           const response = await apiService.updateDevelopmentByProjectId(
@@ -52,7 +50,6 @@ const PanelQA: React.FC<PanelQAProps> = ({
             noteToSave
           );
           if (response) {
-            console.log("Response:", response);
             Swal.fire({
               icon: "success",
               title: "Note saved successfully",

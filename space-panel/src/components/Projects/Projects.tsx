@@ -19,10 +19,6 @@ const ProjectsWorker: React.FC<ProjectsWorkerProps> = ({ projects }) => {
     window.open(`/project-development?${projectId}`, "_blank");
   };
 
-  useEffect(() => {
-    console.log("projects: ", projects);
-  }, [projects]);
-
   return (
     <section className="flex flex-col w-full  place-self-center bgblue-300 justify-center items-center pt-8 pb-4 h-full ">
       <div className="flex flex-col bgred-200 w-[90%] p-4 rounded-3xl bg-[#f0f0ef] h-full overflow-x-auto ">

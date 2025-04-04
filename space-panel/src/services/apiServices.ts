@@ -592,4 +592,15 @@ export const apiService = {
       throw error;
     }
   },
+
+  uploadFiles: async (files: FormData, id: string): Promise<ApiResponse<File[]>> => {
+    try {
+      const response = await apiClient.patch(`${NEXT_URL_API}/development/${id}`, files);
+      return response.data;
+    } catch (error: unknown) {
+      const err = error as ApiError;
+      console.log("Error al subir archivos:", err.response?.data || err.message);
+      throw error;
+    }
+  },
 };

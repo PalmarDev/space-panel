@@ -12,6 +12,10 @@ const MyProfile: React.FC<MyProfileProps> = ({ user }) => {
   const [userRole, setUserRole] = useState<string>("");
 
   useEffect(() => {
+    console.log("logged user info:", user);
+  }, [user]);
+
+  useEffect(() => {
     switch (user?.role) {
       case "ADMIN":
         setUserRole("Administrator");

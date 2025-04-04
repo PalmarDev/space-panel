@@ -34,7 +34,7 @@ const toggleInfo = (parent: string, element: string) => {
 
 interface ShowCustomersProps {
   customers: Customer[];
-  purchases: Purchase[];
+  purchases: Purchase[] | undefined;
 }
 
 const ShowCustomers: React.FC<ShowCustomersProps> = ({
@@ -54,7 +54,7 @@ const ShowCustomers: React.FC<ShowCustomersProps> = ({
       </div>
       <div className="flex flex-col gap-2 py-2 overflow-y-auto .noScrollBar">
         {customers.map((customer, index) => {
-          const customerPurchases = purchases.filter(
+          const customerPurchases = purchases?.filter(
             (purchase) => purchase.customer._id === customer._id
           );
 
@@ -98,7 +98,7 @@ const ShowCustomers: React.FC<ShowCustomersProps> = ({
                     <p className="text-black">Purchases:</p>
                   </div>
                   <div className="flex flex-col bg-gray-200 max-h-[300px] w-full h-full overflow-y-auto p-2 rounded-md">
-                    {customerPurchases.length > 0 ? (
+                    {customerPurchases && customerPurchases.length > 0 ? (
                       customerPurchases.map((purchase, pIndex) => (
                         <div
                           key={pIndex}

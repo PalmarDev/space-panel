@@ -26,7 +26,11 @@ const PanelQA: React.FC<PanelQAProps> = ({
   useEffect(() => {
     if (development && development.dataQa && development.dataQa.length > 0) {
       console.log("Qa note:", development.dataQa[0].description);
-      setQaNote(development.dataQa[0].description);
+      setQaNote(
+        development.dataQa[0].description
+          ? development.dataQa[0].description
+          : null
+      );
     }
   }, [development]);
   const handleSaveQANote = async () => {
@@ -88,7 +92,7 @@ const PanelQA: React.FC<PanelQAProps> = ({
               </div>
             </div>
             <div className="bgrose-300  place-self-center w-full p-4 border rounded-md border-[#d7d7d7] flex flex-col gap-4">
-              {role === "QA" ? (
+              {role === "QA" || role === "ADMIN" ? (
                 <div className="flex flex-col gap-2">
                   <textarea
                     className="w-full bg-white text-black p-4"
@@ -105,7 +109,7 @@ const PanelQA: React.FC<PanelQAProps> = ({
               ) : (
                 <div className="bg-white border-black border p-4 rounded-lg min-h-[50px]"></div>
               )}
-              {role === "QA" && (
+              {(role === "QA" || role === "ADMIN") && (
                 <div className="flex max-w-[500px] gap-5">
                   <select
                     className="cursor-pointer bg-gray-600 px-4 py-2 rounded-md"

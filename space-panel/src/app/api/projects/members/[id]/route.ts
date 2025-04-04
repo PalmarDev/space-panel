@@ -11,7 +11,7 @@ export async function GET(req: NextRequest) {
     if (!token || !token.nodeToken || !token.role || !token.userId) {
       return NextResponse.json(
         { error: "Unauthorized: No token or user data provided" },
-        { status: 401 },
+        { status: 401 }
       );
     }
 
@@ -19,18 +19,21 @@ export async function GET(req: NextRequest) {
     const role = token.role.toUpperCase();
     const id = req.nextUrl.pathname.split("/").pop();
 
+    console.log("ID del usuario:", id);
+    console.log("Rol del usuario:", role);
+
     if (!id) {
       return NextResponse.json(
-        { error: "Missing project ID in query parameters" },
-        { status: 400 },
+        { error: "Missing user ID in query parameters" },
+        { status: 400 }
       );
     }
 
     // Construir las rutas según el rol
     const rolePaths: Record<string, string> = {
-      PM: `${BACKEND_URL}/projects/members/${id}/null/null`,
-      DS: `${BACKEND_URL}/projects/members/null/${id}/null`,
-      QA: `${BACKEND_URL}/projects/members/null/null/${id}`,
+      PM: `${BACKEND_URL}/projects/team/${id}/null/null`,
+      DS: `${BACKEND_URL}/projects/team/null/${id}/null`,
+      QA: `${BACKEND_URL}/projects/team/null/null/${id}`,
     };
 
     if (!rolePaths[role]) {
@@ -44,10 +47,10 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(response.data);
   } catch (error) {
-    console.error("Error en GET /api/projects/members:", error);
+    console.error("Error en GET /api/projects/team :", error);
     return NextResponse.json(
       { error: "Error al obtener los proyectos" },
-      { status: 500 },
+      { status: 500 }
     );
   }
 }

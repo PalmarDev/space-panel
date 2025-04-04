@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, use } from "react";
 import { IoCloseOutline } from "react-icons/io5";
 
 import ProjectsWorker from "@/components/Projects/Projects";
@@ -25,9 +25,9 @@ interface SectionProps {
   closeSiteContainer: () => void;
   asideSelectedOption: string;
   user: User | null;
-  projects: Project[];
-  purchases: Purchase[];
-  transactions: Transaction[];
+  projects: Project[] | undefined;
+  purchases: Purchase[] | undefined;
+  transactions: Transaction[] | undefined;
   customers: Customer[];
   users: User[];
 }
@@ -42,6 +42,9 @@ const Section: React.FC<SectionProps> = ({
   customers,
   users,
 }) => {
+  useEffect(() => {
+    console.log("1. logged user info ", user);
+  }, [user]);
   return (
     <section
       className="w-full h-full bg-cover bg-no-repeat bg-center"

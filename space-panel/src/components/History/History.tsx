@@ -35,7 +35,7 @@ const typeProjects = [
 ];
 
 interface HistoryProps {
-  projects: Project[];
+  projects: Project[] | undefined;
 }
 
 // const bgColors = ["#848d5a", "#6b776d", "#302626", "#3b543e"];
@@ -100,12 +100,12 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
               </div>
             </div>
             <div className="flex flex-col gap-8 w-full bgrose-400 p-2 overflow-y-auto .noScrollBar ">
-              {projects.length === 0 ? (
+              {projects?.length === 0 ? (
                 <p className="text-lg text-center text-black">
                   No projects found
                 </p>
               ) : (
-                projects.map((project, index) => (
+                projects?.map((project, index) => (
                   <div
                     className={`min-h-[100px] max-h-[100px] flex ${
                       index % 2 === 0
@@ -151,7 +151,7 @@ export const History: React.FC<HistoryProps> = ({ projects }) => {
                         </div>
                       </div>
                       <div className="flex w-full w[170px]  justify-center items-center">
-                        {project.team.length > 0
+                        {project.team.pm?.name
                           ? "Assigned to: "
                           : "Not assigned yet"}
                       </div>

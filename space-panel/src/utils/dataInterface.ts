@@ -1,18 +1,20 @@
 export interface ApiResponse<T = unknown> {
-  data: T;
+  data?: T;
   message?: string; // Agregamos 'message' como opcional
   sessionUrl?: string;
+  users?: UserInfoByRole[] | undefined;
+  projects?: Project[] | undefined;
 }
 
 export interface ApiError {
   response?: {
-    data: {
+    data?: {
       message?: string;
       error?: string;
       statusCode?: number;
     };
   };
-  message: string;
+  message?: string;
 }
 
 export interface CreateCustomer {
@@ -124,7 +126,7 @@ export interface Product {
 
 export interface Transaction {
   _id: string;
-  purchase: string;
+  purchase: DetailedPurchase;
   status: string;
   amount: number;
   createdAt: string;
@@ -179,25 +181,26 @@ export interface Purchase {
 }
 
 export interface DetailedPurchase {
-  name: string;
-  _id: string;
-  customer: Customer;
-  product: Product;
-  selectedAreas: [
-    {
-      nameArea: string;
-      isActive: boolean;
-    },
-    {
-      nameArea: string;
-      isActive: boolean;
-    }
-  ];
-  extras: Extra[];
-  total: number;
-  status: string;
-  isActive: boolean;
-  inProject: boolean;
+  _id?: string;
+  customer?: string;
+  product?: string;
+  extras?: {
+    extra?: string;
+    isActive?: boolean;
+    _id?: string;
+  }[];
+  selectedAreas?: {
+    nameArea?: string;
+    isActive?: boolean;
+    _id?: string;
+  }[];
+  total?: number;
+  status?: string;
+  isActive?: boolean;
+  softDelete?: boolean;
+  deletedAt?: Date | null;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 export interface createQuestionnaires {
@@ -261,9 +264,9 @@ export interface Project {
     updatedAt: Date;
   };
   team: {
-    pm: string;
-    ds: string;
-    qa: string;
+    pm: UserInfoByRole | null;
+    ds: UserInfoByRole | null;
+    qa: UserInfoByRole | null;
   };
   isActive: boolean;
   softDelete: boolean;

@@ -7,8 +7,8 @@ import { Purchase, Transaction } from "@/utils/dataInterface";
 import Section from "./Section";
 
 interface PurchasesProps {
-  purchases: Purchase[];
-  transactions: Transaction[];
+  purchases: Purchase[] | undefined;
+  transactions: Transaction[] | undefined;
 }
 
 const Purchases: React.FC<PurchasesProps> = ({ purchases, transactions }) => {

@@ -29,7 +29,11 @@ const PanelDS: React.FC<PanelDSProps> = ({
   useEffect(() => {
     if (development && development.dataDs && development.dataDs.length > 0) {
       console.log("Ds note:", development.dataDs[0].description);
-      setDsNote(development.dataDs[0].description);
+      setDsNote(
+        development.dataDs[0].description
+          ? development.dataDs[0].description
+          : null
+      );
     }
   }, [development]);
   const handleSaveDSNote = async () => {
@@ -102,7 +106,7 @@ const PanelDS: React.FC<PanelDSProps> = ({
                 </div>
                 <div className="flex w-full justify-center items-center h-[250px]">
                   <div className="flex max-sm:w-[40%]  sm:w-[20%] bgblue-300  justify-center items-center">
-                    {role === "DS" && (
+                    {(role === "DS" || role === "ADMIN") && (
                       <div className="flex">
                         <label
                           htmlFor="files1"
@@ -152,7 +156,7 @@ const PanelDS: React.FC<PanelDSProps> = ({
                   </div>
                 </div>
               </div>
-              {role === "DS" ? (
+              {role === "DS" || role === "ADMIN" ? (
                 <div className="flex flex-col gap-2">
                   <textarea
                     className="w-full bg-white text-black p-4"
@@ -175,7 +179,7 @@ const PanelDS: React.FC<PanelDSProps> = ({
                 <div className="bg-white border-black border p-4 rounded-lg min-h-[50px]"></div>
               )}
               <div className="flex max-w-[500px] gap-5">
-                {role === "DS" && (
+                {(role === "DS" || role === "ADMIN") && (
                   <button className="px-4 py-2 rounded-md bg-[#848d5a]">
                     Submit
                   </button>

@@ -50,18 +50,18 @@ const PanelWorker: React.FC = () => {
   const [user, setUser] = useState<User | null>(null); // usuario inicializado como `null`
 
   useEffect(() => {
-    if (userId) {
+    if (userId && userRole === "ADMIN") {
       const fetchCustomer = async () => {
         try {
           const response: ApiResponse<User> = await apiService.getUser(userId);
-          setUser(response);
+          setUser(response as User);
         } catch (err: unknown) {
           console.error(err);
         }
       };
       fetchCustomer();
     }
-  }, [userId]);
+  }, [userId, userRole]);
 
   const [userName, setUserName] = useState<string>("");
 
@@ -71,22 +71,38 @@ const PanelWorker: React.FC = () => {
     }
   }, [user]);
 
-  const [projects, setProjects] = useState<Project[]>([]);
+  const [projects, setProjects] = useState<Project[] | undefined>([]);
 
   useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const response: ApiResponse<Project[]> =
-          await apiService.getProjectsByTeam(userRole, userId);
-        setProjects(response);
-      } catch (err: unknown) {
-        console.error(err);
-      }
-    };
-    fetchProjects();
+    if (userRole === "ADMIN") {
+      const fetchProjects = async () => {
+        try {
+          const response: ApiResponse<Project[]> =
+            await apiService.getProjects();
+          setProjects(response as Project[]);
+        } catch (err: unknown) {
+          console.error(err);
+        }
+      };
+      fetchProjects();
+    } else if (userRole === "PM" || userRole === "DS" || userRole === "QA") {
+      const fetchProjects = async () => {
+        try {
+          if (userId) {
+            console.log("userId:", userId);
+            const response: ApiResponse<Project[]> =
+              await apiService.getProjectsByTeam(userId); // Asegúrate de que userId no sea undefined();
+            setProjects(response.projects as Project[]);
+          }
+        } catch (err: unknown) {
+          console.error(err);
+        }
+      };
+      fetchProjects();
+    }
   }, [userRole, userId]);
 
-  const [purchases, setPurchases] = useState<Purchase[]>([]);
+  const [purchases, setPurchases] = useState<Purchase[] | undefined>([]);
 
   useEffect(() => {
     const fetchPurchases = async () => {
@@ -101,7 +117,9 @@ const PanelWorker: React.FC = () => {
     fetchPurchases();
   }, [userId]);
 
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [transactions, setTransactions] = useState<Transaction[] | undefined>(
+    []
+  );
 
   useEffect(() => {
     const fetchTransactions = async () => {
@@ -124,7 +142,7 @@ const PanelWorker: React.FC = () => {
       try {
         const response: ApiResponse<Customer[]> =
           await apiService.getCustomers();
-        setCustomers(response);
+        setCustomers(response as Customer[]);
       } catch (err: unknown) {
         console.error(err);
       }
@@ -138,8 +156,8 @@ const PanelWorker: React.FC = () => {
     } else if (userRole === "ADMIN") {
       const fetchUsers = async () => {
         try {
-          const response: ApiResponse<Customer[]> = await apiService.getUsers();
-          setUsers(response);
+          const response = await apiService.getUsers();
+          setUsers(response as User[]);
         } catch (err: unknown) {
           console.error(err);
         }

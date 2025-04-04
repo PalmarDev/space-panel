@@ -10,15 +10,18 @@ import { CgDetailsMore } from "react-icons/cg";
 
 import { MdEmail } from "react-icons/md";
 import { FaPhone } from "react-icons/fa6";
-import { RiPoliceBadgeFill } from "react-icons/ri";
+import { FaUserTie } from "react-icons/fa";
 
 import { HiUsers } from "react-icons/hi2";
 
-import { MdSettingsApplications } from "react-icons/md";
+import { TbBriefcase2Filled } from "react-icons/tb";
 
 import { FaPaintBrush } from "react-icons/fa";
 import { TbShieldCheckFilled } from "react-icons/tb";
 import { FaLock } from "react-icons/fa";
+
+import { RiPoliceBadgeFill } from "react-icons/ri";
+import { se } from "date-fns/locale";
 
 const toggleInfo = (parent: string, element: string) => {
   const toggler = document.getElementById(parent);
@@ -56,8 +59,8 @@ const ShowUsers: React.FC<ShowUsersProps> = ({ users }) => {
           <AddUser />
         </div>
       </div>
-      <div className="flex-col pb-4 h-full">
-        <div className="flex bgblue-200 border-1 border-[#6d786f] border-b-0 rounded-t-lg  w-[70%] md:w-[50%] place-self-center overflow-x-auto noScrollBar">
+      <div className="flex-col flex p-4 bgblue-300 h-full overflow-hidden">
+        <div className="flex bgblue-200 border-1 border-[#6d786f]  rounded-lg  w-[70%] md:w-[50%] place-self-center overflow-x-auto noScrollBar  h-[15%]">
           {[
             {
               id: "AU",
@@ -67,7 +70,7 @@ const ShowUsers: React.FC<ShowUsersProps> = ({ users }) => {
             {
               id: "PM",
               index: 1,
-              icon: <MdSettingsApplications />,
+              icon: <TbBriefcase2Filled />,
             },
             {
               id: "DS",
@@ -105,47 +108,68 @@ const ShowUsers: React.FC<ShowUsersProps> = ({ users }) => {
             </div>
           ))}
         </div>
-        <div className="flex flex-col gap-2 p-2 border-1 border-[#6d786f] rounded-md overflow-y-auto .noScrollBar h-[calc(100%-70px)]">
-          {filteredUsers.map((user, index) => (
-            <div className="flex flex-col " key={index}>
-              <div
-                className={`text-white p-2 flex gap-2 select-none items-center rounded-md bg-[#858e5b]  transition-all  cursor-pointer`}
-                id={`c${index}`}
-                onClick={() => toggleInfo(`c${index}`, `cInfo${index}`)}
-              >
-                <CgDetailsMore />
+        <div className="flex flex-col bgred-300 h-[85%]">
+          <div className="text-black bggreen-200 pl-2">
+            <h1>
+              {selectedUsers === "AU"
+                ? "All Users"
+                : selectedUsers === "PM"
+                ? "Project Managers"
+                : selectedUsers === "DS"
+                ? "Designers"
+                : selectedUsers === "QA"
+                ? "Quality Assurance"
+                : selectedUsers === "ADMIN"
+                ? "Administrators"
+                : "Role not selected"}
+            </h1>
+          </div>
+          <div className="flex flex-col gap-2 p-2 border-1 border-[#6d786f] rounded-md overflow-y-auto .noScrollBar bgyellow-200 h-full  ">
+            {filteredUsers.map((user, index) => (
+              <div className="flex flex-col " key={index}>
+                <div
+                  className={`text-white p-2 flex gap-2 select-none items-center rounded-md bg-[#858e5b]  transition-all  cursor-pointer`}
+                  id={`c${index}`}
+                  onClick={() => toggleInfo(`c${index}`, `cInfo${index}`)}
+                >
+                  <CgDetailsMore />
 
-                <p>
-                  {user.name} {user.lastname}
-                </p>
+                  <p>
+                    {user.name} {user.lastname}
+                  </p>
+                </div>
+                <div
+                  id={`cInfo${index}`}
+                  className={`text-black px-8 bgrose-500 max-h-0 overflow-hidden transition-all duration-300  flex flex-col gap-1 rounded-b-md  border-[#858e5b] bg-gray-200 rounde-t-md`}
+                >
+                  <p className="flex gap-2 items-center">
+                    <MdEmail />
+                    {user.email}
+                  </p>
+                  <p className="flex gap-2 items-center">
+                    <FaPhone />
+                    {user.phone.areaCode} {user.phone.number}
+                  </p>
+                  <p className="flex gap-2 items-center">
+                    {user.role === "ADMIN" ? (
+                      <RiPoliceBadgeFill />
+                    ) : (
+                      <FaUserTie />
+                    )}
+                    {user.role === "ADMIN"
+                      ? "Administrator"
+                      : user.role === "DS"
+                      ? "Designer"
+                      : user.role === "PM"
+                      ? "Project Manager"
+                      : user.role === "QA"
+                      ? "Quality Assurance"
+                      : "Desconocido"}
+                  </p>
+                </div>
               </div>
-              <div
-                id={`cInfo${index}`}
-                className={`text-black px-8 bgrose-500 max-h-0 overflow-hidden transition-all duration-300  flex flex-col gap-1 rounded-b-md  border-[#858e5b] bg-gray-200 rounde-t-md`}
-              >
-                <p className="flex gap-2 items-center">
-                  <MdEmail />
-                  {user.email}
-                </p>
-                <p className="flex gap-2 items-center">
-                  <FaPhone />
-                  {user.phone.areaCode} {user.phone.number}
-                </p>
-                <p className="flex gap-2 items-center">
-                  <RiPoliceBadgeFill />
-                  {user.role === "ADMIN"
-                    ? "Administrator"
-                    : user.role === "DS"
-                    ? "Designer"
-                    : user.role === "PM"
-                    ? "Project Manager"
-                    : user.role === "QA"
-                    ? "Quality Assurance"
-                    : "Desconocido"}
-                </p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

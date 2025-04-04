@@ -15,8 +15,8 @@ const formatDate = (isoDate: string) => {
 };
 
 interface SectionProps {
-  purchases: Purchase[];
-  transactions: Transaction[];
+  purchases: Purchase[] | undefined;
+  transactions: Transaction[] | undefined;
 }
 
 type GroupedTransactions = Record<string, Transaction[]>;
@@ -35,6 +35,7 @@ const groupTransactionsByPurchase = (
 };
 
 const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
+  console.log("Purchases:", purchases);
   const groupedTransactions = groupTransactionsByPurchase(transactions);
   const togglePurchase = (element: string) => {
     const purchase = document.getElementById(element);
@@ -54,12 +55,12 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
         <h1 className="text-3xl text-[#6d786f] font-bold">Purchases</h1>
       </div>
       <div className="flex flex-col bgyellow-200 gap-4 p-4 overflow-y-auto .noScrollBar w-full">
-        {purchases.length === 0 ? (
+        {purchases?.length === 0 ? (
           <div>
             <p className="text-black text-center">No purchases found</p>
           </div>
         ) : (
-          purchases.map((purchase, index) => (
+          purchases?.map((purchase, index) => (
             <div
               className="text-black bgblue-200 flex gap2 justifycenter items-center flex-col border-2 border-[#858e5b] rounded-md"
               key={index}
@@ -98,6 +99,15 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
                     Price: {purchase.total}$
                   </p>
                 </div>
+                <div className="flex flex-col text-sm">
+                  <h3 className="font-bold">Customer:</h3>
+                  <div className="flex flex-col pl-2">
+                    <p>
+                      {purchase.customer.name} {purchase.customer.lastname}
+                    </p>
+                    <p>{purchase.customer.email}</p>
+                  </div>
+                </div>
                 <div className="flex flex-col">
                   <h2>Extras: </h2>
                   <div className="flex flex-col pl-2">
@@ -123,15 +133,20 @@ const Section: React.FC<SectionProps> = ({ purchases, transactions }) => {
                             key={tIndex}
                             className="border-t border-gray-400 p-2"
                           >
-                            <div
-                              className="flex justify-between cursor-pointer"
-                              onClick={() =>
-                                toggleTransaction(
-                                  `transactionContainer-${index}-${tIndex}`
-                                )
-                              }
-                            >
-                              <p>Transaction #{tIndex + 1}</p>
+                            <div className="flex justify-between ">
+                              <div
+                                className="flex items-center gap-1 cursor-pointer"
+                                onClick={() =>
+                                  toggleTransaction(
+                                    `transactionContainer-${index}-${tIndex}`
+                                  )
+                                }
+                              >
+                                <CgDetailsMore className="text-xs" />
+                                <p className="flex items-center gap-1">
+                                  Transaction #{tIndex + 1}
+                                </p>
+                              </div>
                               <p>Status: {transaction.status}</p>
                             </div>
                             <div

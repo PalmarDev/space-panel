@@ -2,7 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 
-import { Project, Development } from "@/utils/dataInterface";
+import {
+  ApiResponse,
+  Project,
+  Development,
+  UserInfoByRole,
+} from "@/utils/dataInterface";
 
 import { validateTextWithNumbersSpaces } from "@/utils/validation";
 
@@ -17,28 +22,17 @@ interface PanelPMProps {
   development: Development | null;
 }
 
-type Designer = {
-  name: string;
-  lastname: string;
-  email: string;
-  _id: string;
-  phone: {
-    areaCode: string;
-    number: string;
-  };
-};
-
 const PanelPM: React.FC<PanelPMProps> = ({
   role,
   project,
   userId,
   development,
 }) => {
-  const [designers, setDesigners] = useState<Designer[]>([]);
-  const [selectedDesigner, setSelectedDesigner] = useState<Designer | null>(
-    null
-  );
-  const [designerToSubmit, setDesignerToSubmit] = useState<Designer | null>();
+  const [designers, setDesigners] = useState<UserInfoByRole[] | null>(null);
+  const [selectedDesigner, setSelectedDesigner] =
+    useState<UserInfoByRole | null>(null);
+  const [designerToSubmit, setDesignerToSubmit] =
+    useState<UserInfoByRole | null>();
 
   const [isDesignerSelected, setIsDesignerSelected] = useState(false);
 
@@ -46,7 +40,11 @@ const PanelPM: React.FC<PanelPMProps> = ({
 
   useEffect(() => {
     if (development && development.dataPm && development.dataPm.length > 0) {
-      setPmNote(development.dataPm[0].description);
+      setPmNote(
+        development.dataPm[0].description
+          ? development.dataPm[0].description
+          : null
+      );
     }
   }, [development]);
 
@@ -65,9 +63,10 @@ const PanelPM: React.FC<PanelPMProps> = ({
   useEffect(() => {
     const fetchDesigners = async () => {
       try {
-        const response = await apiService.getUsersByRole("DS");
+        const response: ApiResponse<UserInfoByRole[]> =
+          await apiService.getUsersByRole("DS");
         console.log("Response users by role:", response);
-        setDesigners(response.users);
+        setDesigners(response.users ? response.users : []);
       } catch (error) {
         console.error("Error fetching designers:", error);
       }
@@ -86,7 +85,7 @@ const PanelPM: React.FC<PanelPMProps> = ({
     event: React.ChangeEvent<HTMLSelectElement>
   ) => {
     const selectedId = event.target.value;
-    const designer = designers.find((d) => d._id === selectedId);
+    const designer = designers?.find((d) => d._id === selectedId);
     setDesignerToSubmit(designer || null);
     console.log("Designer to Submit:", designer);
   };
@@ -190,7 +189,7 @@ const PanelPM: React.FC<PanelPMProps> = ({
               </div>
             </div>
             <div className="bgrose-300  place-self-center w-full p-4 border rounded-md border-[#d7d7d7] flex flex-col gap-4">
-              {role === "PM" ? (
+              {role === "PM" || role === "ADMIN" ? (
                 <div className="flex flex-col gap-2">
                   <textarea
                     className="w-full bg-white text-black p-4"
@@ -212,7 +211,7 @@ const PanelPM: React.FC<PanelPMProps> = ({
               ) : (
                 <div className="bg-white border-black border p-4 rounded-lg min-h-[50px]"></div>
               )}
-              {role === "PM" && (
+              {(role === "PM" || role === "ADMIN") && (
                 <div className="flex flex-col max-w-[500px] gap-5">
                   <div className="flex gap-2">
                     {!isDesignerSelected && (
@@ -230,7 +229,7 @@ const PanelPM: React.FC<PanelPMProps> = ({
                         <option value="" disabled>
                           Selecciona un diseñador
                         </option>
-                        {designers.map((designer) => (
+                        {designers?.map((designer) => (
                           <option key={designer._id} value={designer._id}>
                             {designer.name} {designer.lastname}
                           </option>

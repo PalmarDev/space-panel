@@ -159,6 +159,7 @@ const Section: React.FC<SectionProps> = ({
             project={project}
             userId={userId}
             designerFiles={designerFiles}
+            setDesignerFiles={setDesignerFiles}
           />
         </div>
       </div>

@@ -14,6 +14,7 @@ interface ProjectManagerProps {
   project: Project | null;
   userId: string | undefined;
   designerFiles: File[] | null;
+  setDesignerFiles: React.Dispatch<React.SetStateAction<File[] | null>>;
 }
 
 const ProjectManager: React.FC<ProjectManagerProps> = ({
@@ -21,6 +22,7 @@ const ProjectManager: React.FC<ProjectManagerProps> = ({
   project,
   userId,
   designerFiles,
+  setDesignerFiles,
 }) => {
   const [development, setDevelopment] = useState<Development | null>(null);
 
@@ -56,6 +58,7 @@ const ProjectManager: React.FC<ProjectManagerProps> = ({
         userId={userId}
         development={development}
         designerFiles={designerFiles}
+        setDesignerFiles={setDesignerFiles}
       />
       <PanelQA
         role={role}

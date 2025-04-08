@@ -18,6 +18,7 @@ interface PanelDSProps {
   userId: string | undefined;
   development: Development | null;
   designerFiles: File[] | null;
+  setDesignerFiles: React.Dispatch<React.SetStateAction<File[] | null>>;
 }
 
 const BACK_URL = process.env.NEXT_PUBLIC_BACKEND_URL?.replace("/space", "");
@@ -28,6 +29,7 @@ const PanelDS: React.FC<PanelDSProps> = ({
   userId,
   development,
   designerFiles,
+  setDesignerFiles,
 }) => {
   useEffect(() => {
     console.log("archivos de diseñador:", designerFiles);
@@ -80,12 +82,46 @@ const PanelDS: React.FC<PanelDSProps> = ({
         Swal.fire({
           icon: "error",
           title:
-            "Please enter a note with valid characters, numbers, letters and only . is available as special character",
+            "Please enter a note with valid characters, numbers, letters and only. is available as special character",
           showConfirmButton: true,
         });
       }
     }
   };
+
+  const [filesToSubmit, setFilesToSubmit] = useState<
+    { file: File; url: string }[]
+  >([]);
+
+  const handleFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files) return;
+
+    const existingNames = designerFiles?.map((file) => file.originalname) || [];
+
+    const newImages = Array.from(files)
+      .filter((file) => !existingNames.includes(file.name)) // Excluir archivos con nombres ya existentes
+      .map((file) => ({
+        file, // Guarda el archivo original
+        url: URL.createObjectURL(file), // Genera la URL temporal para previsualización
+      }));
+
+    console.log("newImages:", newImages);
+    setFilesToSubmit(newImages);
+  };
+
+  const handleSubmitFiles = async () => {
+    if (designerFiles && designerFiles.length === 0) {
+      Swal.fire({
+        icon: "error",
+        title: "No images selected for Area to be worked on",
+        showConfirmButton: false,
+        timer: 1500,
+      });
+      return;
+    }
+  };
+
   return (
     <div>
       {(role === "DS" || role === "ADMIN") && (
@@ -127,6 +163,8 @@ const PanelDS: React.FC<PanelDSProps> = ({
                           name="files1"
                           className="hidden"
                           type="file"
+                          multiple
+                          onChange={handleFilesChange}
                         />
                       </div>
                     )}

@@ -90,8 +90,8 @@ const PanelDS: React.FC<PanelDSProps> = ({
   };
 
   const [filesToSubmit, setFilesToSubmit] = useState<
-    { file: File; url: string }[]
-  >([]);
+    { file: File; url: string }[] | null
+  >(null);
 
   const handleFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
@@ -111,10 +111,11 @@ const PanelDS: React.FC<PanelDSProps> = ({
   };
 
   const handleSubmitFiles = async () => {
-    if (designerFiles && designerFiles.length === 0) {
+    if (filesToSubmit && filesToSubmit.length > 0) {
+    } else {
       Swal.fire({
         icon: "error",
-        title: "No images selected for Area to be worked on",
+        title: "No images selected for upload",
         showConfirmButton: false,
         timer: 1500,
       });

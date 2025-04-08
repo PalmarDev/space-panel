@@ -91,7 +91,7 @@ const Navbar: React.FC<NavbarProps> = ({
   }, [latitude, longitude]);
 
   return (
-    <nav className=" flex h-[100px] z-[1000]  top-0 bg-black/50 w-full py-4 bgred-300 justify-between items-center  px-4 ">
+    <nav className=" flex h-[100px] z-[1000]  top-0 bg-black/75 w-full py-4 bgred-300 justify-between items-center  px-4 ">
       <div className="flex bgrose-400">
         <Link
           id="logoNavbar"
@@ -99,7 +99,7 @@ const Navbar: React.FC<NavbarProps> = ({
           href="/panel-worker"
         >
           <Image
-            className="h-full place-self-center max-w-[150px]  drop-shadow-[0_1.8px_1.8px_rgba(0,0,0,0.8)]"
+            className="h-full place-self-center max-w-[150px]  dropshadow-[0_1.8px_1.8px_rgba(0,0,0,0.8)]"
             src="https://github.com/BPM94/SCCTMD/raw/main/logos/RedezignitLogoWeb.png"
             alt=""
           />

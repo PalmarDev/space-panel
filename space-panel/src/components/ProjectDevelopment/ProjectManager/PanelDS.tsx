@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, use } from "react";
 
 import { Image } from "@heroui/image";
 
@@ -35,6 +35,13 @@ const PanelDS: React.FC<PanelDSProps> = ({
     console.log("archivos de diseñador:", designerFiles);
   }, [designerFiles]);
   const [dsNote, setDsNote] = useState<string | null>(null);
+  const [developmentId, setDevelopmentId] = useState<string | null>(null);
+  useEffect(() => {
+    if (development) {
+      console.log("development: ", development);
+      setDevelopmentId(development._id ? development._id : null);
+    }
+  }, [development]);
   useEffect(() => {
     if (development && development.dataDs && development.dataDs.length > 0) {
       setDsNote(
@@ -89,13 +96,13 @@ const PanelDS: React.FC<PanelDSProps> = ({
     }
   };
 
-  const [filesToSubmit, setFilesToSubmit] = useState<
-    { file: File; url: string }[] | null
-  >(null);
+  const [images1, setImages1] = useState<{ file: File; url: string }[]>([]);
 
   const handleFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
+
+    console.log("files del input designer: ", files);
 
     const existingNames = designerFiles?.map((file) => file.originalname) || [];
 
@@ -107,11 +114,56 @@ const PanelDS: React.FC<PanelDSProps> = ({
       }));
 
     console.log("newImages:", newImages);
-    setFilesToSubmit(newImages);
+
+    setImages1(newImages);
   };
 
+  useEffect(() => {
+    console.log("images1: ", images1);
+  }, [images1]);
+
   const handleSubmitFiles = async () => {
-    if (filesToSubmit && filesToSubmit.length > 0) {
+    console.log("files to submit in upload: ", images1);
+    if (images1 && images1.length > 0) {
+      const formDataRaw = new FormData();
+      formDataRaw.append("field", "dataDs");
+      formDataRaw.append("category", "dataDs");
+      formDataRaw.append("userId", `${userId}`);
+      for (const { file } of images1) {
+        formDataRaw.append("files", file);
+      }
+
+      console.log("Designer data To Submit:");
+      for (const pair of formDataRaw.entries()) {
+        console.log(pair[0], pair[1]); // Muestra cada clave y su valor
+      }
+
+      console.log("development id to upload: ", developmentId);
+
+      try {
+        const response = await apiService.uploadFiles(
+          formDataRaw,
+          developmentId!
+        );
+        if (response) {
+          console.log("Designer files uploaded successfully:", response);
+          // setDesignerFiles(response.data.files);
+          // Swal.fire({
+          //   icon: "success",
+          //   title: "Files uploaded successfully",
+          //   showConfirmButton: false,
+          //   timer: 1500,
+          // });
+        }
+      } catch (error) {
+        console.error("Error uploading files:", error);
+        Swal.fire({
+          icon: "error",
+          title: "Error uploading files",
+          showConfirmButton: false,
+          timer: 1500,
+        });
+      }
     } else {
       Swal.fire({
         icon: "error",
@@ -240,7 +292,10 @@ const PanelDS: React.FC<PanelDSProps> = ({
               )}
               <div className="flex max-w-[500px] gap-5">
                 {(role === "DS" || role === "ADMIN") && (
-                  <button className="px-4 py-2 rounded-md bg-[#848d5a]">
+                  <button
+                    className="px-4 py-2 rounded-md bg-[#848d5a]"
+                    onClick={handleSubmitFiles}
+                  >
                     Submit
                   </button>
                 )}

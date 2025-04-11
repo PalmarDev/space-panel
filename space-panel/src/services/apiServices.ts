@@ -593,13 +593,36 @@ export const apiService = {
     }
   },
 
-  uploadFiles: async (files: FormData, id: string): Promise<ApiResponse<File[]>> => {
+  uploadFiles: async (
+    files: FormData,
+    id: string
+  ): Promise<ApiResponse<File[]>> => {
     try {
-      const response = await apiClient.patch(`${NEXT_URL_API}/development/${id}`, files);
-      return response.data;
+      console.log("1. files to submit in upload apiService: ");
+      for (const pair of files.entries()) {
+        console.log(pair[0], pair[1]); // Muestra cada clave y su valor
+      }
+      console.log("2. development id to upload: ", id);
+      const response = await apiClient.patch(
+        `${NEXT_URL_API}/development/upload/${id}`,
+        files,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+      console.log(
+        "3. respuesta de la peticion uploadFiles apiService:",
+        response
+      );
+      return response;
     } catch (error: unknown) {
       const err = error as ApiError;
-      console.log("Error al subir archivos:", err.response?.data || err.message);
+      console.log(
+        "Error al subir archivos:",
+        err.response?.data || err.message
+      );
       throw error;
     }
   },

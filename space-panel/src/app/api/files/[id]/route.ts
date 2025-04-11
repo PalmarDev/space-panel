@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     if (!nodeToken) {
       return NextResponse.json(
         { error: "Unauthorized: No token provided" },
-        { status: 401 },
+        { status: 401 }
       );
     }
 
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     if (!id) {
       return NextResponse.json(
         { error: "Missing project ID in query parameters" },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
@@ -38,14 +38,14 @@ export async function GET(req: NextRequest) {
     if (error instanceof AxiosError) {
       return NextResponse.json(
         { error: error.response?.data || error.message },
-        { status: error.response?.status || 500 },
+        { status: error.response?.status || 500 }
       );
     } else if (error instanceof Error) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     } else {
       return NextResponse.json(
         { error: "An unexpected error occurred" },
-        { status: 500 },
+        { status: 500 }
       );
     }
   }
